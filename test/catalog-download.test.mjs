@@ -13,13 +13,13 @@ const WORKFLOW_ID = "workflow-generator";
 const VERSION = "2.3.0";
 const SOURCE_COMMIT = "6595dd9305f74a5aabe8b6490dbca1b558645f1f";
 
-test("catalog command downloads the complete CLI-owned catalog with stable and dev releases", async () => {
+test("catalog latest downloads the complete CLI-owned catalog with stable and dev releases", async () => {
   const fixture = createFixture();
   const directory = await mkdtemp(join(tmpdir(), "default-workflows-cli-catalog-"));
   const outputPath = join(directory, "catalog.json");
   const requests = [];
   try {
-    await runCli(["catalog", "--output", outputPath], {
+    await runCli(["catalog", "latest", "--output", outputPath], {
       fetchImpl: async (url, options) => {
         requests.push({ url: String(url), options });
         return new Response(fixture.catalogBytes, { status: 200 });
@@ -31,6 +31,29 @@ test("catalog command downloads the complete CLI-owned catalog with stable and d
     assert.equal(requests[0].options.redirect, "manual");
     assert.deepEqual(await readFile(outputPath), fixture.catalogBytes);
     assert.deepEqual(JSON.parse(await readFile(outputPath, "utf8")).entries.map((entry) => entry.channel), ["stable", "dev"]);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("catalog keeps its original no-selector syntax and rejects unsupported selectors", async () => {
+  const fixture = createFixture();
+  const directory = await mkdtemp(join(tmpdir(), "default-workflows-cli-catalog-compat-"));
+  const outputPath = join(directory, "catalog.json");
+  try {
+    await runCli(["catalog", "--output", outputPath], {
+      fetchImpl: async () => new Response(fixture.catalogBytes, { status: 200 }),
+      retryDelayImpl: async () => undefined,
+    });
+    assert.deepEqual(await readFile(outputPath), fixture.catalogBytes);
+    await assert.rejects(
+      runCli(["catalog", "stable"], { fetchImpl: async () => { throw new Error("must not fetch"); } }),
+      (error) => error instanceof ContractError && error.code === "CATALOG_ARGUMENTS_INVALID",
+    );
+    await assert.rejects(
+      runCli(["catalog", "latest", "latest"], { fetchImpl: async () => { throw new Error("must not fetch"); } }),
+      (error) => error instanceof ContractError && error.code === "CATALOG_ARGUMENTS_INVALID",
+    );
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

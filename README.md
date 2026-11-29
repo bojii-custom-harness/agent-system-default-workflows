@@ -32,7 +32,7 @@ npm test
 ## CLI
 
 ```powershell
-node .\bin\default-workflows.mjs catalog --output .\catalog.json
+node .\bin\default-workflows.mjs catalog latest --output .\catalog.json
 node .\bin\default-workflows.mjs download workflow-generator 2.0.0 --channel stable --catalog .\catalog.json --output .\workflow-generator.json
 node .\bin\default-workflows.mjs list
 node .\bin\default-workflows.mjs history workflow-generator
@@ -42,7 +42,7 @@ node .\bin\default-workflows.mjs publish workflow-generator 2.0.0 --remote origi
 node .\bin\default-workflows.mjs publish system-skills 2.0.0 --remote origin
 ```
 
-`catalog` 一律從本 CLI 固定的公開來源取得並回傳完整 catalog，包含 stable 與 dev prerelease；部署環境的可見範圍由 Agent System backend 依 Compose release-channel 設定篩選。`download` 必須帶入產品 release 的 `--channel stable|dev`，再依 catalog 中完全相符的 ID、channel 與版本下載，並驗證 release metadata、大小、SHA-256 與內容身分後寫入 `--output`。可用 `--metadata-output` 額外保存已驗證 metadata；省略 `--catalog` 時，`download` 會先取得完整遠端 catalog。兩個命令都不安裝或切換 Agent System 版本。
+`catalog latest` 從本 CLI 固定的公開來源取得並回傳完整 catalog，包含 stable 與 dev prerelease；原有的 `catalog`（不帶 selector）語法維持相容。`latest` 只表示抓取最新完整 catalog，不會選取 Workflow／System Skills 產品版本，也不會改變 `download` 的精確 SemVer 契約。部署環境的可見範圍由 Agent System backend 依 Compose release-channel 設定篩選。`download` 必須帶入產品 release 的 `--channel stable|dev`，再依 catalog 中完全相符的 ID、channel 與版本下載，並驗證 release metadata、大小、SHA-256 與內容身分後寫入 `--output`。可用 `--metadata-output` 額外保存已驗證 metadata；省略 `--catalog` 時，`download` 會先取得完整遠端 catalog。兩個命令都不安裝或切換 Agent System 版本。
 
 `list` 顯示目前 source 版本、catalog 可取得版本與本機 Git tags；`history` 只列指定產品的明確 tag／catalog 版本。CLI 不推送 branch。`publish` 僅建立並推送一個精確 tag，絕不 force-update；已存在且指向相同 source commit／bytes 的 tag 可冪等重試，來源或內容不同則拒絕。
 

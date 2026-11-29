@@ -25,7 +25,9 @@ export async function runCli(args, options = {}) {
   }
   if (command === "catalog") {
     const parsed = parseCommandOptions(rest, ["--output"]);
-    if (parsed.positionals.length > 0) throw new ContractError("CATALOG_ARGUMENTS_INVALID", "catalog does not accept positional arguments.");
+    if (parsed.positionals.length > 1 || (parsed.positionals[0] !== undefined && parsed.positionals[0] !== "latest")) {
+      throw new ContractError("CATALOG_ARGUMENTS_INVALID", "catalog accepts only the optional latest selector.");
+    }
     const { bytes, sha256 } = await fetchCatalog(networkOptions(options));
     if (parsed.options["--output"]) {
       await writeOutputFile(parsed.options["--output"], bytes);
@@ -309,7 +311,7 @@ function helpText() {
     `Agent System Default Workflow CLI ${CLI_VERSION}`,
     "",
     "Commands:",
-    "  catalog [--output <path>]",
+    "  catalog [latest] [--output <path>]",
     "  download <workflow-id|system-skills> <SemVer> --channel stable|dev [--catalog <path>] --output <path> [--metadata-output <path>]",
     "  validate",
     "  list [--catalog <path>]",
