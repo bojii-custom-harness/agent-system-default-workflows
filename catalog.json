@@ -47,6 +47,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-agent-writer",
+      "version": "2.0.1",
+      "channel": "stable",
+      "tag": "workflow-agent-writer-2.0.1",
+      "sourceCommit": "b77484ed1378961d6d6166a16b31342ebd22164b",
+      "assets": [
+        {
+          "name": "workflow-workflow-agent-writer-2.0.1.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-agent-writer-2.0.1/workflow-workflow-agent-writer-2.0.1.json",
+          "size": 101134,
+          "sha256": "742029208c5c118e138fb67ad7ba3b890b61222df604f146878ef60d8f084264"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-agent-writer-2.0.1/release-metadata.json",
+          "size": 617,
+          "sha256": "b267e2962d789cb95b4cc5694b5ebb815adf289e0f6d417f38ad007dc1192d37"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-command-writer",
       "version": "2.0.0",
       "channel": "stable",
@@ -64,6 +86,28 @@
           "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-command-writer-2.0.0/release-metadata.json",
           "size": 626,
           "sha256": "3a641022cb84f6dc6d2db52880ec441f5a703c4c5eaf4a6e0b380600fadb18f0"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
+      "id": "workflow-command-writer",
+      "version": "2.0.1",
+      "channel": "stable",
+      "tag": "workflow-command-writer-2.0.1",
+      "sourceCommit": "b77484ed1378961d6d6166a16b31342ebd22164b",
+      "assets": [
+        {
+          "name": "workflow-workflow-command-writer-2.0.1.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-command-writer-2.0.1/workflow-workflow-command-writer-2.0.1.json",
+          "size": 12361,
+          "sha256": "957335a90a4444a7c57278198c88666e8ad0d790070e999d3e2fff52197d156b"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-command-writer-2.0.1/release-metadata.json",
+          "size": 626,
+          "sha256": "4e0b8b7bbf8a1c45cf9fbc402cc758a0cbf54db1d4e5220ef685105341c48d7e"
         }
       ]
     },
