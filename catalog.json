@@ -333,6 +333,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-generator",
+      "version": "2.0.5",
+      "channel": "stable",
+      "tag": "workflow-generator-2.0.5",
+      "sourceCommit": "8aad348cb9e6d556e3cfffa89af4f263bcbf5c3d",
+      "assets": [
+        {
+          "name": "workflow-workflow-generator-2.0.5.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-generator-2.0.5/workflow-workflow-generator-2.0.5.json",
+          "size": 225424,
+          "sha256": "d7b51397ffa8d55b1f5ed6946625fe513cc3beb56e9e9defee126c6f4370ef62"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-generator-2.0.5/release-metadata.json",
+          "size": 602,
+          "sha256": "2ad2eb450638b7dda93135622e322426f476cf546821ec11c68a0f66d284396c"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-node-prompt-writer",
       "version": "2.0.0",
       "channel": "stable",
