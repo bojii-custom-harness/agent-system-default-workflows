@@ -157,6 +157,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-agent-writer",
+      "version": "2.0.5",
+      "channel": "stable",
+      "tag": "workflow-agent-writer-2.0.5",
+      "sourceCommit": "510d54eba276986a2fa7ac7bc01975814263fde4",
+      "assets": [
+        {
+          "name": "workflow-workflow-agent-writer-2.0.5.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-agent-writer-2.0.5/workflow-workflow-agent-writer-2.0.5.json",
+          "size": 109741,
+          "sha256": "2ec8f99f4e86aa8be5ed1eaadfd672a1dea9165bded7d964836fdad94700a3aa"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-agent-writer-2.0.5/release-metadata.json",
+          "size": 617,
+          "sha256": "5c4a8b00db4429d38950dc614707ac853aa60b3500f945eea6c1747a0b973711"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-command-writer",
       "version": "2.0.0",
       "channel": "stable",
@@ -377,6 +399,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-generator",
+      "version": "2.0.6",
+      "channel": "stable",
+      "tag": "workflow-generator-2.0.6",
+      "sourceCommit": "510d54eba276986a2fa7ac7bc01975814263fde4",
+      "assets": [
+        {
+          "name": "workflow-workflow-generator-2.0.6.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-generator-2.0.6/workflow-workflow-generator-2.0.6.json",
+          "size": 228856,
+          "sha256": "ac44ffefd208260059d0bfcc7fbedebef358a9f83ec873e24482ce3afcf95c4c"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-generator-2.0.6/release-metadata.json",
+          "size": 602,
+          "sha256": "823b550a9e4e967ffab2ac8a2bac31b3130e1a0b3a0513c92a98b4472e1d0a62"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-node-prompt-writer",
       "version": "2.0.0",
       "channel": "stable",
@@ -438,6 +482,28 @@
           "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-node-prompt-writer-2.0.2/release-metadata.json",
           "size": 646,
           "sha256": "0a30996f9ff91feac15a43f15db3d18ed348cd8f4eac9e4f2138504ac6687598"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
+      "id": "workflow-node-prompt-writer",
+      "version": "2.0.3",
+      "channel": "stable",
+      "tag": "workflow-node-prompt-writer-2.0.3",
+      "sourceCommit": "510d54eba276986a2fa7ac7bc01975814263fde4",
+      "assets": [
+        {
+          "name": "workflow-workflow-node-prompt-writer-2.0.3.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-node-prompt-writer-2.0.3/workflow-workflow-node-prompt-writer-2.0.3.json",
+          "size": 61836,
+          "sha256": "da86b08ef6bab640b9108aafa25885736ff5cc9c828617316797ab36d8c1e756"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-node-prompt-writer-2.0.3/release-metadata.json",
+          "size": 646,
+          "sha256": "08e4015ecbe1ee8f2d36dc8efa63bb174930200ebe4620ed4894c0b49fcfb037"
         }
       ]
     },
@@ -768,6 +834,28 @@
           "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-updater-2.0.4/release-metadata.json",
           "size": 591,
           "sha256": "771e71c92fb35fcc16f06ae28dcbb582f9c8b4ea0fed21d1f2bea60b16335c95"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
+      "id": "workflow-updater",
+      "version": "2.0.5",
+      "channel": "stable",
+      "tag": "workflow-updater-2.0.5",
+      "sourceCommit": "510d54eba276986a2fa7ac7bc01975814263fde4",
+      "assets": [
+        {
+          "name": "workflow-workflow-updater-2.0.5.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-updater-2.0.5/workflow-workflow-updater-2.0.5.json",
+          "size": 51186,
+          "sha256": "fb63ea761706c0c39e52dae5a34cb7fe4d61a1d28f1a9aca30e1794da3a251de"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-updater-2.0.5/release-metadata.json",
+          "size": 591,
+          "sha256": "ff2a3098e684e53f7f2eaf9f337487f193c9111c14356315fba52276b9439e86"
         }
       ]
     }
