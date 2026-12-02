@@ -20,10 +20,14 @@ const REVIEWED_WORKFLOW_REVISIONS = {
   }, {
     minimumVersion: "2.0.3",
     canonicalSha256: "93f7c66a3e56ae7ec26561b1dfde0549b7cf1ca4cb92d68348c710c322807369",
+  }, {
+    minimumVersion: "2.0.4",
+    canonicalSha256: "a397c12b39a119c17c9b8f660b0d5d1eb7f2499e88e6212419d5ca0668506206",
   }],
   "workflow-agent-writer": [
     { minimumVersion: "2.0.1", canonicalSha256: "a25352567805c3bf21a9420bb04b890fd07fc11bb7d4c9b7026e195b4a518988" },
     { minimumVersion: "2.0.2", canonicalSha256: "2f31f8ec67b16a866b3774779f5be7530aa0d42f195d398c933e224c3ce30e07" },
+    { minimumVersion: "2.0.3", canonicalSha256: "33e8afbefdf44851817bec8aed215a158a58545471f44935a74e8004f78ffa66" },
   ],
   "workflow-command-writer": { minimumVersion: "2.0.1", canonicalSha256: "884041b73dffba8544769c674f7bb773f2700f04b4ae4ee0a856e7711fdaafce" },
   "workflow-file-preview-editor": { minimumVersion: "2.0.1", canonicalSha256: "7e0955947cbc8ad647fbdac1388a0f707ac1e4f1e3714617e8afa9d2a372d53e" },
@@ -36,6 +40,7 @@ const REVIEWED_WORKFLOW_REVISIONS = {
   "workflow-updater": [
     { minimumVersion: "2.0.1", canonicalSha256: "f68c0425641e506e3faa0dfe4d187fb60b5461d4445515b1651dd6229b6fdbf5" },
     { minimumVersion: "2.0.2", canonicalSha256: "3e1e789044c9329afd25e28d50510e50cd6e5f90ce7b1c0455428c3ee7b36262" },
+    { minimumVersion: "2.0.3", canonicalSha256: "b1f5930a1665f0fac5f042f0b8e81e33e973d8d082e986f2e42e07e7ba39c37d" },
   ],
 };
 

@@ -7,10 +7,10 @@
     {
       "id": "workflow-agent-writer",
       "uuid": "00000000-0000-4000-8000-000000000001",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "sourceVersion": "0.0.9",
       "file": "workflows/workflow-agent-writer.json",
-      "sha256": "f1c6537f4f35f98eb69367cce9a4b1090aa704d6d269713e8adba543cf98b58a"
+      "sha256": "cefc731075969a7329580fea84e4a06fc5a5681a44ec46f36b8815a9544dd41f"
     },
     {
       "id": "workflow-command-writer",
@@ -31,10 +31,10 @@
     {
       "id": "workflow-generator",
       "uuid": "00000000-0000-4000-8000-000000000004",
-      "version": "2.0.3",
+      "version": "2.0.4",
       "sourceVersion": "0.0.30",
       "file": "workflows/workflow-generator.json",
-      "sha256": "bd7d74fc391448bcf8b5b63ab175eba48e286d4abd4f18f30f27418670e12476"
+      "sha256": "2c3a617c2adc6d4d5adcff6fa820e2723fbdd1c42ebef334a3a23918489bc994"
     },
     {
       "id": "workflow-node-prompt-writer",
@@ -87,10 +87,10 @@
     {
       "id": "workflow-updater",
       "uuid": "00000000-0000-4000-8000-000000000013",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "sourceVersion": "0.0.13",
       "file": "workflows/workflow-updater.json",
-      "sha256": "c5b586cb49b4e844969605f45dd93a00460890e565d7f2df6720ea0e49614bf1"
+      "sha256": "fadc60154d4f7c36045b4a3a05dded1ebc8d08ae3e4c33d569c3297b8b399de7"
     }
   ]
 }
