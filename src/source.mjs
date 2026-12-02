@@ -17,8 +17,14 @@ const REVIEWED_WORKFLOW_REVISIONS = {
   }, {
     minimumVersion: "2.0.2",
       canonicalSha256: "9bfe27c17c947664496bf86aa5796a9f4f84dcac6aed967279597a3d97766b4b",
+  }, {
+    minimumVersion: "2.0.3",
+    canonicalSha256: "93f7c66a3e56ae7ec26561b1dfde0549b7cf1ca4cb92d68348c710c322807369",
   }],
-  "workflow-agent-writer": { minimumVersion: "2.0.1", canonicalSha256: "a25352567805c3bf21a9420bb04b890fd07fc11bb7d4c9b7026e195b4a518988" },
+  "workflow-agent-writer": [
+    { minimumVersion: "2.0.1", canonicalSha256: "a25352567805c3bf21a9420bb04b890fd07fc11bb7d4c9b7026e195b4a518988" },
+    { minimumVersion: "2.0.2", canonicalSha256: "2f31f8ec67b16a866b3774779f5be7530aa0d42f195d398c933e224c3ce30e07" },
+  ],
   "workflow-command-writer": { minimumVersion: "2.0.1", canonicalSha256: "884041b73dffba8544769c674f7bb773f2700f04b4ae4ee0a856e7711fdaafce" },
   "workflow-file-preview-editor": { minimumVersion: "2.0.1", canonicalSha256: "7e0955947cbc8ad647fbdac1388a0f707ac1e4f1e3714617e8afa9d2a372d53e" },
   "workflow-node-prompt-writer": { minimumVersion: "2.0.1", canonicalSha256: "c848d46fa219b451dd5bd834c93ff563ac70db22cd6eed4f6a305ec9155ad60b" },
@@ -27,7 +33,10 @@ const REVIEWED_WORKFLOW_REVISIONS = {
   "workflow-skill-finder": { minimumVersion: "2.0.1", canonicalSha256: "6767f3e131af0c333156f30be18c805295a819b6701e3f2b46da5575f36a0a50" },
   "workflow-skill-writer": { minimumVersion: "2.0.1", canonicalSha256: "83121dab1885cfe56b3acc19f9cdf6267e03423c598c5c31aaf11e24c6404a3c" },
   "workflow-tool-writer": { minimumVersion: "2.0.1", canonicalSha256: "7f4803d6d3adbfd414b45943f4b712b66b3bc84f33a99d5596be3c69ecab30be" },
-  "workflow-updater": { minimumVersion: "2.0.1", canonicalSha256: "f68c0425641e506e3faa0dfe4d187fb60b5461d4445515b1651dd6229b6fdbf5" },
+  "workflow-updater": [
+    { minimumVersion: "2.0.1", canonicalSha256: "f68c0425641e506e3faa0dfe4d187fb60b5461d4445515b1651dd6229b6fdbf5" },
+    { minimumVersion: "2.0.2", canonicalSha256: "3e1e789044c9329afd25e28d50510e50cd6e5f90ce7b1c0455428c3ee7b36262" },
+  ],
 };
 
 function sha256(bytes) {
