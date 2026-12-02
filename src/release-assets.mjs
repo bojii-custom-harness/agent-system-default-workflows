@@ -54,7 +54,11 @@ export async function loadSourceAtCommit(repositoryRoot, commit, readGitFile) {
   const reader = async (relativePath) => readGitFile(commit, relativePath);
   const workflows = [];
   const workflowFiles = new Map();
-  for (const id of WORKFLOW_IDS) {
+  const sourceManifest = JSON.parse((await reader("source.json")).toString("utf8"));
+  const workflowIds = sourceManifest.workflowCount === 11
+    ? WORKFLOW_IDS.filter((id) => id !== "workflow-agent-bot-config")
+    : WORKFLOW_IDS;
+  for (const id of workflowIds) {
     const bytes = await reader(`workflows/${id}.json`);
     const workflow = JSON.parse(bytes.toString("utf8"));
     workflows.push(workflow);
@@ -63,7 +67,6 @@ export async function loadSourceAtCommit(repositoryRoot, commit, readGitFile) {
   const skillsManifestBytes = await reader("system-skills/manifest.json");
   const skillsManifest = JSON.parse(skillsManifestBytes.toString("utf8"));
   const skillFiles = Object.fromEntries(await Promise.all(SYSTEM_SKILL_IDS.map(async (id) => [id, await reader(`system-skills/${id}/SKILL.md`)])));
-  const sourceManifest = JSON.parse((await reader("source.json")).toString("utf8"));
   const baseline = JSON.parse((await reader("source-baseline.json")).toString("utf8"));
   const workflowManifest = JSON.parse((await reader("workflows/manifest.json")).toString("utf8"));
   const loaded = { root: repositoryRoot, workflows, workflowFiles, skillsManifest, skillManifestBytes: skillsManifestBytes, skillFiles, sourceManifest, baseline, workflowManifest };
@@ -72,7 +75,7 @@ export async function loadSourceAtCommit(repositoryRoot, commit, readGitFile) {
   const { validateSkillsManifest } = await import("./validators/system-skills.mjs");
   for (const workflow of workflows) validateWorkflow(workflow, workflow.id);
   validateSkillsManifest(skillsManifest, skillFiles);
-  validateSourceManifests({ sourceManifest, baseline, workflowManifest, workflows, workflowFiles, skillFiles, skillsManifest });
+  validateSourceManifests({ sourceManifest, baseline, workflowManifest, workflows, workflowFiles, skillFiles, skillsManifest }, { historical: true });
   return loaded;
 }
 

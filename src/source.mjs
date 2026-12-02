@@ -119,12 +119,15 @@ export async function loadSource(rootPath) {
   return { root, workflows, workflowFiles, skillsManifest, skillManifestBytes, skillFiles, sourceManifest, baseline, workflowManifest };
 }
 
-export function validateSourceManifests({ sourceManifest, baseline, workflowManifest, workflows, workflowFiles, skillFiles, skillsManifest }) {
+export function validateSourceManifests({ sourceManifest, baseline, workflowManifest, workflows, workflowFiles, skillFiles, skillsManifest }, { historical = false } = {}) {
+  const workflowIds = historical && sourceManifest?.workflowCount === 11
+    ? WORKFLOW_IDS.filter((id) => id !== "workflow-agent-bot-config")
+    : WORKFLOW_IDS;
   if (!isRecord(sourceManifest)) throw new ContractError("SOURCE_MANIFEST_INVALID", "Source manifest must be a JSON object.");
   exactKeys(sourceManifest, ["schemaVersion", "sourceRepository", "sourceCommit", "workflowCount", "systemSkillIds", "workflowGeneratorSourceVersion", "systemSkillsSourceVersion", "contentVersion"], "Source manifest");
   if (sourceManifest.schemaVersion !== SOURCE_MANIFEST_SCHEMA
     || sourceManifest.sourceCommit !== "7f5c7a56bce02501547e2933bbefd7f4a745f0b9"
-    || sourceManifest.workflowCount !== WORKFLOW_IDS.length
+    || sourceManifest.workflowCount !== workflowIds.length
     || sourceManifest.contentVersion !== CONTENT_VERSION
     || sourceManifest.workflowGeneratorSourceVersion !== "0.0.30"
     || sourceManifest.systemSkillsSourceVersion !== "1.0.9"
@@ -146,12 +149,18 @@ export function validateSourceManifests({ sourceManifest, baseline, workflowMani
     || workflowManifest.sourceCommit !== sourceManifest.sourceCommit
     || workflowManifest.workflowGeneratorSourceVersion !== "0.0.30"
     || workflowManifest.systemSkillsSourceVersion !== "1.0.9"
-    || !Array.isArray(workflowManifest.workflows) || workflowManifest.workflows.length !== WORKFLOW_IDS.length
+    || !Array.isArray(workflowManifest.workflows) || workflowManifest.workflows.length !== workflowIds.length
     || workflowManifest.workflows.some((entry) => !isRecord(entry))) {
     throw new ContractError("WORKFLOW_MANIFEST_INVALID", "Workflow manifest does not match the approved baseline identity.");
   }
   const baselineById = new Map([...baseline.workflows, ...ADDITIONAL_WORKFLOW_BASELINES].map((entry) => [entry.id, entry]));
   const manifestById = new Map(workflowManifest.workflows.map((entry) => [entry.id, entry]));
+  if (manifestById.size !== workflowIds.length || workflows.length !== workflowIds.length
+    || workflowIds.some((id) => !manifestById.has(id) || !workflowFiles.has(id))
+    || new Set(workflows.map((workflow) => workflow.id)).size !== workflowIds.length
+    || workflows.some((workflow) => !workflowIds.includes(workflow.id))) {
+    throw new ContractError("WORKFLOW_INVENTORY_INVALID", "Source inventory differs from its approved versioned inventory.");
+  }
   for (const entry of baseline.workflows) exactKeys(entry, ["id", "uuid", "sourceVersion", "canonicalSha256"], "Baseline Workflow entry");
   for (const entry of workflowManifest.workflows) exactKeys(entry, ["id", "uuid", "version", "sourceVersion", "file", "sha256"], "Workflow manifest entry");
   for (const workflow of workflows) {
