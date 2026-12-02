@@ -22,7 +22,7 @@ function isIsoDate(value) {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value) && Number.isFinite(Date.parse(value));
 }
 
-export function validateWorkflow(value, expectedId) {
+export function validateWorkflow(value, expectedId, { historical = false } = {}) {
   if (!record(value)) throw new ContractError("WORKFLOW_OBJECT_REQUIRED", "Workflow definition must be a JSON object.");
   exactKeys(value, new Set(WORKFLOW_ROOT_KEYS), "Workflow root");
   const required = ["schemaVersion", "id", "uuid", "version", "name", "scope", "nodes", "edges", "createdAt", "updatedAt"];
@@ -65,7 +65,12 @@ export function validateWorkflow(value, expectedId) {
     if (RESOURCE_TYPES.has(node.type)) {
       exactKeys(node.data, new Set(WORKFLOW_RESOURCE_DATA_KEYS), `${path}.data`);
       if (node.data.mode !== "managed" && node.data.mode !== "reference") throw new ContractError("WORKFLOW_RESOURCE_MODE_INVALID", `${path}.data.mode must be managed or reference.`);
-      if (typeof node.data.name !== "string" || node.data.name.length === 0) throw new ContractError("WORKFLOW_RESOURCE_NAME_INVALID", `${path}.data.name is required.`);
+      if (typeof node.data.name !== "string" || !node.data.name.length) throw new ContractError("WORKFLOW_RESOURCE_NAME_INVALID", `${path}.data.name is required.`);
+      if (!historical && (!/^[A-Za-z0-9_.-]{1,100}$/.test(node.data.name)
+        || node.data.name === "." || node.data.name === ".." || node.data.name.endsWith(".")
+        || /^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?$/i.test(node.data.name))) {
+        throw new ContractError("WORKFLOW_RESOURCE_NAME_INVALID", `${path}.data.name must be a safe 1-100 character registry name.`);
+      }
       if (node.data.scope !== "global" && node.data.scope !== "project") throw new ContractError("WORKFLOW_RESOURCE_SCOPE_INVALID", `${path}.data.scope must be global or project.`);
       if (node.data.mode === "managed" && typeof node.data.content !== "string" && node.type !== "resource.mcp" && node.type !== "resource.plugin") {
         throw new ContractError("WORKFLOW_RESOURCE_CONTENT_INVALID", `${path} managed resource requires string content.`);

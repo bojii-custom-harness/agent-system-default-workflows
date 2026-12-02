@@ -73,7 +73,9 @@ export async function loadSourceAtCommit(repositoryRoot, commit, readGitFile) {
   const { validateSourceManifests } = await import("./source.mjs");
   const { validateWorkflow } = await import("./validators/workflow.mjs");
   const { validateSkillsManifest } = await import("./validators/system-skills.mjs");
-  for (const workflow of workflows) validateWorkflow(workflow, workflow.id);
+  // Immutable historical releases remain readable; current source publication
+  // applies the stronger registry-name contract through loadSource.
+  for (const workflow of workflows) validateWorkflow(workflow, workflow.id, { historical: true });
   validateSkillsManifest(skillsManifest, skillFiles);
   validateSourceManifests({ sourceManifest, baseline, workflowManifest, workflows, workflowFiles, skillFiles, skillsManifest }, { historical: true });
   return loaded;
