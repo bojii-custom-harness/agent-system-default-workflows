@@ -30,15 +30,22 @@ const REVIEWED_WORKFLOW_REVISIONS = {
   }, {
     minimumVersion: "2.0.4",
     canonicalSha256: "a397c12b39a119c17c9b8f660b0d5d1eb7f2499e88e6212419d5ca0668506206",
+  }, {
+    minimumVersion: "2.0.5",
+    canonicalSha256: "6ad2fc3a96667d31870c1763161e9031d4e1577b2cc49a3a1527a8a7046de405",
   }],
   "workflow-agent-writer": [
     { minimumVersion: "2.0.1", canonicalSha256: "a25352567805c3bf21a9420bb04b890fd07fc11bb7d4c9b7026e195b4a518988" },
     { minimumVersion: "2.0.2", canonicalSha256: "2f31f8ec67b16a866b3774779f5be7530aa0d42f195d398c933e224c3ce30e07" },
     { minimumVersion: "2.0.3", canonicalSha256: "33e8afbefdf44851817bec8aed215a158a58545471f44935a74e8004f78ffa66" },
+    { minimumVersion: "2.0.4", canonicalSha256: "ebe80d9fd77e527f0b9597fe6b43fec5f7efbbf85f00c1430cf5d34ffbe42833" },
   ],
   "workflow-command-writer": { minimumVersion: "2.0.1", canonicalSha256: "884041b73dffba8544769c674f7bb773f2700f04b4ae4ee0a856e7711fdaafce" },
   "workflow-file-preview-editor": { minimumVersion: "2.0.1", canonicalSha256: "7e0955947cbc8ad647fbdac1388a0f707ac1e4f1e3714617e8afa9d2a372d53e" },
-  "workflow-node-prompt-writer": { minimumVersion: "2.0.1", canonicalSha256: "c848d46fa219b451dd5bd834c93ff563ac70db22cd6eed4f6a305ec9155ad60b" },
+  "workflow-node-prompt-writer": [
+    { minimumVersion: "2.0.1", canonicalSha256: "c848d46fa219b451dd5bd834c93ff563ac70db22cd6eed4f6a305ec9155ad60b" },
+    { minimumVersion: "2.0.2", canonicalSha256: "5471313328b060629dce3e507aeb695cfdc80e3d2652f24b7d8f15e9f062594d" },
+  ],
   "workflow-plugin-finder": { minimumVersion: "2.0.1", canonicalSha256: "1980a39b5607069ab58974e6f209b05a56ae4df76e9a74cead65528d1782aaab" },
   "workflow-skill-creator": { minimumVersion: "2.0.1", canonicalSha256: "35157cbcd004e91d061460c4685a28284fbc1f632f50a5077b25dcaadbf5740b" },
   "workflow-skill-finder": { minimumVersion: "2.0.1", canonicalSha256: "6767f3e131af0c333156f30be18c805295a819b6701e3f2b46da5575f36a0a50" },
@@ -48,6 +55,7 @@ const REVIEWED_WORKFLOW_REVISIONS = {
     { minimumVersion: "2.0.1", canonicalSha256: "f68c0425641e506e3faa0dfe4d187fb60b5461d4445515b1651dd6229b6fdbf5" },
     { minimumVersion: "2.0.2", canonicalSha256: "3e1e789044c9329afd25e28d50510e50cd6e5f90ce7b1c0455428c3ee7b36262" },
     { minimumVersion: "2.0.3", canonicalSha256: "b1f5930a1665f0fac5f042f0b8e81e33e973d8d082e986f2e42e07e7ba39c37d" },
+    { minimumVersion: "2.0.4", canonicalSha256: "e6089e9d69a43fc78f5f85b89ecf1429b89797580e151f1c1e95b297c32f2e6f" },
   ],
 };
 
