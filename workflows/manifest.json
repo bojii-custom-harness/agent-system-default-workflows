@@ -5,6 +5,14 @@
   "systemSkillsSourceVersion": "1.0.9",
   "workflows": [
     {
+      "id": "workflow-agent-bot-config",
+      "uuid": "00000000-0000-4000-8000-000000000014",
+      "version": "1.0.0",
+      "sourceVersion": "1.0.0",
+      "file": "workflows/workflow-agent-bot-config.json",
+      "sha256": "a59b79022db3e99c9ad87a844162edc8127e0d15dda053465523632f83bcd644"
+    },
+    {
       "id": "workflow-agent-writer",
       "uuid": "00000000-0000-4000-8000-000000000001",
       "version": "2.0.3",

@@ -11,8 +11,8 @@
     "systemSkillsSourceVersion": { "$ref": "#/$defs/semver" },
     "workflows": {
       "type": "array",
-      "minItems": 11,
-      "maxItems": 11,
+      "minItems": 12,
+      "maxItems": 12,
       "items": {
         "type": "object",
         "required": ["id", "uuid", "version", "sourceVersion", "file", "sha256"],

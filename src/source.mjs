@@ -8,6 +8,13 @@ import { restoreSourceSkillVersion, validateSkillsManifest } from "./validators/
 import { validateWorkflow } from "./validators/workflow.mjs";
 
 const HEX_SHA256 = /^[0-9a-f]{64}$/;
+// New products have their own reviewed baseline; the historical import stays immutable.
+const ADDITIONAL_WORKFLOW_BASELINES = [{
+  id: "workflow-agent-bot-config",
+  uuid: "00000000-0000-4000-8000-000000000014",
+  sourceVersion: "1.0.0",
+  canonicalSha256: "68825e078b99e274dc2659ff455bc840b49654e3790bd1137102572ae51513ee",
+}];
 // Reviewed post-baseline source revisions. Keep the original baseline immutable;
 // a version bump alone never authorizes arbitrary content changes.
 const REVIEWED_WORKFLOW_REVISIONS = {
@@ -76,7 +83,7 @@ export async function loadSource(rootPath) {
     .sort();
   const expectedFiles = [...WORKFLOW_IDS].map((id) => `${id}.json`).sort();
   if (JSON.stringify(workflowFileNames) !== JSON.stringify(expectedFiles)) {
-    throw new ContractError("WORKFLOW_INVENTORY_INVALID", "Source must contain exactly the 11 approved Workflow JSON files.");
+    throw new ContractError("WORKFLOW_INVENTORY_INVALID", `Source must contain exactly the ${WORKFLOW_IDS.length} approved Workflow JSON files.`);
   }
   const workflowFiles = new Map();
   const workflows = [];
@@ -143,7 +150,7 @@ export function validateSourceManifests({ sourceManifest, baseline, workflowMani
     || workflowManifest.workflows.some((entry) => !isRecord(entry))) {
     throw new ContractError("WORKFLOW_MANIFEST_INVALID", "Workflow manifest does not match the approved baseline identity.");
   }
-  const baselineById = new Map(baseline.workflows.map((entry) => [entry.id, entry]));
+  const baselineById = new Map([...baseline.workflows, ...ADDITIONAL_WORKFLOW_BASELINES].map((entry) => [entry.id, entry]));
   const manifestById = new Map(workflowManifest.workflows.map((entry) => [entry.id, entry]));
   for (const entry of baseline.workflows) exactKeys(entry, ["id", "uuid", "sourceVersion", "canonicalSha256"], "Baseline Workflow entry");
   for (const entry of workflowManifest.workflows) exactKeys(entry, ["id", "uuid", "version", "sourceVersion", "file", "sha256"], "Workflow manifest entry");
@@ -163,7 +170,7 @@ export function validateSourceManifests({ sourceManifest, baseline, workflowMani
       throw new ContractError("WORKFLOW_SOURCE_DRIFT", `${workflow.id} differs from the pinned baseline beyond its approved version reset.`);
     }
   }
-  if (baseline.workflows.length !== WORKFLOW_IDS.length || baseline.skills.length !== SYSTEM_SKILL_IDS.length) {
+  if (baseline.workflows.length + ADDITIONAL_WORKFLOW_BASELINES.length !== WORKFLOW_IDS.length || baseline.skills.length !== SYSTEM_SKILL_IDS.length) {
     throw new ContractError("SOURCE_BASELINE_INVENTORY_INVALID", "Pinned source baseline must identify all 11 Workflows and three Skills.");
   }
 

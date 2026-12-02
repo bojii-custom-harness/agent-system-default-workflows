@@ -1,6 +1,6 @@
 # Agent System Default Workflows
 
-此公開來源 repo 維護 Agent System 核准的 11 個 Default Workflow、三個產品自管 System Skills、不可變版本 tags、Release assets 與累加式 catalog。Workflow 與 bundle 以精確 SemVer 發布；本 repo 不負責 Agent System runtime Plugin／guard，也不在 runtime 解析 latest。
+此公開來源 repo 維護 Agent System 核准的 12 個 Default Workflow、三個產品自管 System Skills、不可變版本 tags、Release assets 與累加式 catalog。Workflow 與 bundle 以精確 SemVer 發布；本 repo 不負責 Agent System runtime Plugin／guard，也不在 runtime 解析 latest。
 
 ## 來源與範圍
 
@@ -59,7 +59,7 @@ Workflow tag 格式為 `<workflow-id>-<SemVer>`，bundle tag 格式為 `system-s
 
 ## 來源檔案
 
-- `workflows/`：11 個完整 Default Workflow JSON 與其受驗證 inventory manifest。
+- `workflows/`：12 個完整 Default Workflow JSON 與其受驗證 inventory manifest。`workflow-agent-bot-config` 是新增的 Agent Bot 配置草稿 Workflow，獨立版本從 `1.0.0` 開始，歷史 11 個來源 baseline 保持不變。
 - `system-skills/`：三份產品 Skill 與 bundle manifest；不含第三方 runtime Skill 檔。
 - `schemas/`：Workflow、System Skills manifest／bundle、source／baseline／inventory、Release metadata 與 catalog JSON Schema。
 - `src/`：SemVer、source／schema validators、CLI、bundle／Release、GitHub API 與 catalog 同步實作。

@@ -1,7 +1,8 @@
 export const REPOSITORY = "bojii-custom-harness/agent-system-default-workflows";
 export const CONTENT_VERSION = "2.0.0";
-export const CLI_VERSION = "1.3.0";
+export const CLI_VERSION = "1.4.0";
 export const WORKFLOW_IDS = Object.freeze([
+  "workflow-agent-bot-config",
   "workflow-agent-writer",
   "workflow-command-writer",
   "workflow-file-preview-editor",
