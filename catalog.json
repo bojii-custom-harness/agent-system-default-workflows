@@ -333,6 +333,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-skill-creator",
+      "version": "2.0.1",
+      "channel": "stable",
+      "tag": "workflow-skill-creator-2.0.1",
+      "sourceCommit": "b77484ed1378961d6d6166a16b31342ebd22164b",
+      "assets": [
+        {
+          "name": "workflow-workflow-skill-creator-2.0.1.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-skill-creator-2.0.1/workflow-workflow-skill-creator-2.0.1.json",
+          "size": 13097,
+          "sha256": "ffb6ba4e2cb4374a892fa203afbc3313352a3997d4dcd86229ddd710bdf8d6a3"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-skill-creator-2.0.1/release-metadata.json",
+          "size": 621,
+          "sha256": "ed462722f548a8a39bed1dda3d13e75d609294b7e3f687162ab9b46bc778cf8b"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-skill-finder",
       "version": "2.0.0",
       "channel": "stable",
@@ -350,6 +372,28 @@
           "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-skill-finder-2.0.0/release-metadata.json",
           "size": 616,
           "sha256": "f0a39f6778263d2c1d8abd484fd84fa0c5626c29f320d346724dc15e5f645bdd"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
+      "id": "workflow-skill-finder",
+      "version": "2.0.1",
+      "channel": "stable",
+      "tag": "workflow-skill-finder-2.0.1",
+      "sourceCommit": "b77484ed1378961d6d6166a16b31342ebd22164b",
+      "assets": [
+        {
+          "name": "workflow-workflow-skill-finder-2.0.1.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-skill-finder-2.0.1/workflow-workflow-skill-finder-2.0.1.json",
+          "size": 11340,
+          "sha256": "0c69c447e92aba31cf67cbd157b547cb74307c72004caa80100eb7b1dda51fd9"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-skill-finder-2.0.1/release-metadata.json",
+          "size": 616,
+          "sha256": "b1a6f9f936b2c23f8935099ad7add129d40235c5fc317c843ec8df5d0f0bdbf8"
         }
       ]
     },
@@ -377,6 +421,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-skill-writer",
+      "version": "2.0.1",
+      "channel": "stable",
+      "tag": "workflow-skill-writer-2.0.1",
+      "sourceCommit": "b77484ed1378961d6d6166a16b31342ebd22164b",
+      "assets": [
+        {
+          "name": "workflow-workflow-skill-writer-2.0.1.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-skill-writer-2.0.1/workflow-workflow-skill-writer-2.0.1.json",
+          "size": 13329,
+          "sha256": "e876437e456e7d08554ac6dfafd63f33c6e3ca661bc4598a0784506fac9c8c20"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-skill-writer-2.0.1/release-metadata.json",
+          "size": 616,
+          "sha256": "e8cc5c3ded8d2f591fd1aa51cc36d05ae13ff41a1fc39870aee70a01eb3910d2"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-tool-writer",
       "version": "2.0.0",
       "channel": "stable",
@@ -399,6 +465,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-tool-writer",
+      "version": "2.0.1",
+      "channel": "stable",
+      "tag": "workflow-tool-writer-2.0.1",
+      "sourceCommit": "b77484ed1378961d6d6166a16b31342ebd22164b",
+      "assets": [
+        {
+          "name": "workflow-workflow-tool-writer-2.0.1.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-tool-writer-2.0.1/workflow-workflow-tool-writer-2.0.1.json",
+          "size": 14639,
+          "sha256": "c455d8e46d14a6d9aa62575270074316bcda338dc91bc2702b0b1b732775d7ac"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-tool-writer-2.0.1/release-metadata.json",
+          "size": 611,
+          "sha256": "98d398f985e1ed14d5ac022f4b36689adb0740729fbefbdf0be2726304cbcfae"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-updater",
       "version": "2.0.0",
       "channel": "stable",
@@ -416,6 +504,28 @@
           "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-updater-2.0.0/release-metadata.json",
           "size": 591,
           "sha256": "c6d0ba81f81efdd4a81a26a091c0e8e354ebfdac3e68bec46b3fb5779020310b"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
+      "id": "workflow-updater",
+      "version": "2.0.1",
+      "channel": "stable",
+      "tag": "workflow-updater-2.0.1",
+      "sourceCommit": "b77484ed1378961d6d6166a16b31342ebd22164b",
+      "assets": [
+        {
+          "name": "workflow-workflow-updater-2.0.1.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-updater-2.0.1/workflow-workflow-updater-2.0.1.json",
+          "size": 46401,
+          "sha256": "377cc647eb0b34d3cc193747f45ab25fe6a1d3fa16afaa9e001b2db515dfcc12"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-updater-2.0.1/release-metadata.json",
+          "size": 591,
+          "sha256": "db7f6675bae01b4f1607a1a2c4b39153e96a2af206b6423bf2a2a1e81435842f"
         }
       ]
     }
