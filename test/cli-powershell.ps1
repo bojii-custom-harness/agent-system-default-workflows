@@ -44,7 +44,7 @@ function Invoke-BareGit {
   return (($lines | ForEach-Object { [string]$_ }) -join "`n").Trim()
 }
 
-if ((Invoke-Cli @("--version")) -ne "1.4.0") { throw "CLI package version is not 1.4.0." }
+if ((Invoke-Cli @("--version")) -ne "1.4.1") { throw "CLI package version is not 1.4.1." }
 $validation = ConvertFrom-Json (Invoke-Cli @("validate"))
 if (-not $validation.valid -or $validation.workflows -ne 12 -or $validation.systemSkills -ne 3) { throw "CLI source validation result is incomplete." }
 

@@ -13,6 +13,19 @@ const WORKFLOW_ID = "workflow-generator";
 const VERSION = "2.3.0";
 const SOURCE_COMMIT = "6595dd9305f74a5aabe8b6490dbca1b558645f1f";
 
+test("future catalog workflows can be discovered and downloaded without expanding bundled IDs", async () => {
+  const release = makeWorkflowRelease("1.0.0", "00000000-0000-4000-8000-000000000099", "workflow-future-entry");
+  const catalog = { schemaVersion: "agent-system.default-workflow-catalog.v1", entries: [release.entry] };
+  const fetched = await fetchCatalog({ fetchImpl: async () => new Response(JSON.stringify(catalog)) });
+  const result = await downloadRelease({
+    catalog: fetched.catalog, id: "workflow-future-entry", version: "1.0.0", channel: "stable",
+    fetchImpl: async (url) => new Response(String(url) === release.metadataAsset.url ? release.metadataBytes : release.productBytes),
+  });
+  assert.deepEqual(result.bytes, release.productBytes);
+  await assert.rejects(downloadRelease({ catalog, id: "workflow-unlisted", version: "1.0.0", channel: "stable" }),
+    (error) => error.code === "RELEASE_NOT_FOUND");
+});
+
 test("catalog latest downloads the complete CLI-owned catalog with stable and dev releases", async () => {
   const fixture = createFixture();
   const directory = await mkdtemp(join(tmpdir(), "default-workflows-cli-catalog-"));
@@ -268,15 +281,15 @@ function createFixture() {
   };
 }
 
-function makeWorkflowRelease(version, uuid) {
+function makeWorkflowRelease(version, uuid, id = WORKFLOW_ID) {
   const channel = version.includes("-") ? "dev" : "stable";
-  const tag = `${WORKFLOW_ID}-${version}`;
+  const tag = `${id}-${version}`;
   const assetBase = `https://github.com/${REPOSITORY}/releases/download/${tag}/`;
-  const product = { schemaVersion: "agent-system.workflow.v3", id: WORKFLOW_ID, uuid, version };
+  const product = { schemaVersion: "agent-system.workflow.v3", id, uuid, version };
   const productBytes = Buffer.from(JSON.stringify(product));
   const productAsset = {
-    name: `workflow-${WORKFLOW_ID}-${version}.json`,
-    url: `${assetBase}workflow-${WORKFLOW_ID}-${version}.json`,
+    name: `workflow-${id}-${version}.json`,
+    url: `${assetBase}workflow-${id}-${version}.json`,
     size: productBytes.byteLength,
     sha256: sha256(productBytes),
   };
@@ -286,11 +299,11 @@ function makeWorkflowRelease(version, uuid) {
     size: 1,
     sha256: "0".repeat(64),
   };
-  const entry = { kind: "workflow", id: WORKFLOW_ID, version, channel, tag, sourceCommit: SOURCE_COMMIT, assets: [productAsset, metadataAsset] };
+  const entry = { kind: "workflow", id, version, channel, tag, sourceCommit: SOURCE_COMMIT, assets: [productAsset, metadataAsset] };
   const metadata = {
     schemaVersion: "agent-system.default-workflow-release.v1",
     kind: "workflow",
-    id: WORKFLOW_ID,
+    id,
     version,
     channel,
     tag,

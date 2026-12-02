@@ -1,5 +1,5 @@
 import { ContractError } from "../errors.mjs";
-import { CATALOG_SCHEMA, REPOSITORY, SYSTEM_SKILL_IDS, WORKFLOW_IDS } from "../constants.mjs";
+import { CATALOG_SCHEMA, REPOSITORY, SYSTEM_SKILL_IDS } from "../constants.mjs";
 import { channelFor, parseReleaseTag } from "../semver.mjs";
 
 export function validateCatalog(value) {
@@ -13,12 +13,12 @@ export function validateCatalog(value) {
     const path = `catalog.entries[${index}]`;
     if (!isRecord(entry)) throw new ContractError("CATALOG_ENTRY_INVALID", `${path} must be an object.`);
     exactKeys(entry, ["kind", "id", "version", "channel", "tag", "sourceCommit", "assets"], path);
-    const parsed = parseReleaseTag(entry.tag, WORKFLOW_IDS);
+    if (entry.kind === "workflow" && !isCatalogWorkflowID(entry.id)) throw new ContractError("CATALOG_ID_INVALID", `${path} Workflow ID is invalid.`);
+    const parsed = parseReleaseTag(entry.tag, entry.kind === "workflow" ? [entry.id] : []);
     if (!parsed || entry.kind !== parsed.kind || entry.id !== parsed.id || entry.version !== parsed.version || entry.channel !== parsed.channel) {
       throw new ContractError("CATALOG_IDENTITY_INVALID", `${path} kind, ID, version, channel and tag must agree exactly.`);
     }
     if (entry.kind === "system-skills" && entry.id !== "system-skills") throw new ContractError("CATALOG_ID_INVALID", `${path} System Skills ID is invalid.`);
-    if (entry.kind === "workflow" && !WORKFLOW_IDS.includes(entry.id)) throw new ContractError("CATALOG_ID_INVALID", `${path} Workflow ID is not approved.`);
     if (!/^[0-9a-f]{40}$/.test(entry.sourceCommit)) throw new ContractError("CATALOG_SOURCE_COMMIT_INVALID", `${path} sourceCommit must be a full Git commit SHA.`);
     if (!Array.isArray(entry.assets) || entry.assets.length !== 2) throw new ContractError("CATALOG_ASSETS_INVALID", `${path} must include exactly the payload and release metadata assets.`);
     const assetNames = new Set();
@@ -45,6 +45,10 @@ export function validateCatalog(value) {
     if (entry.kind === "system-skills" && !SYSTEM_SKILL_IDS.length) throw new ContractError("CATALOG_SKILLS_INVALID", "System Skills inventory is unavailable.");
   }
   return value;
+}
+
+export function isCatalogWorkflowID(id) {
+  return typeof id === "string" && id.length <= 128 && /^workflow-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
 }
 
 export function catalogBytes(value) {

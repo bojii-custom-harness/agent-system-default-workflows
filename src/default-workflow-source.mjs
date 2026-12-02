@@ -8,10 +8,9 @@ import {
   SKILLS_MANIFEST_SCHEMA,
   SYSTEM_SKILL_IDS,
   UPGRADE_HASHES,
-  WORKFLOW_IDS,
 } from "./constants.mjs";
 import { assertSemVer } from "./semver.mjs";
-import { validateCatalog } from "./validators/catalog.mjs";
+import { isCatalogWorkflowID, validateCatalog } from "./validators/catalog.mjs";
 
 export const DEFAULT_CATALOG_URL = `https://raw.githubusercontent.com/${REPOSITORY}/main/catalog.json`;
 
@@ -68,7 +67,7 @@ export async function downloadRelease({
 } = {}) {
   assertReleaseChannel(channel);
   const isSystemSkills = id === "system-skills";
-  if (!isSystemSkills && !WORKFLOW_IDS.includes(id)) {
+  if (!isSystemSkills && !isCatalogWorkflowID(id)) {
     throw new ContractError("PRODUCT_ID_INVALID", "The requested Workflow ID is not approved.");
   }
   assertSemVer(version, "download version");
