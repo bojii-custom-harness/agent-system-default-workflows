@@ -28,7 +28,7 @@ test("來源 inventory、Workflow graph/resource fingerprints 與 Skills baselin
   }
 
   for (const workflow of source.workflows) {
-    assert.equal(workflow.version, workflow.id === "workflow-generator" ? "2.0.1" : CONTENT_VERSION);
+    assert.equal(workflow.version, source.workflowManifest.workflows.find((item) => item.id === workflow.id)?.version);
     assert.equal(source.workflowManifest.workflows.find((item) => item.id === workflow.id)?.uuid, workflow.uuid);
     assert.ok(workflow.nodes.length > 0);
     assert.ok(workflow.nodes.some((node) => node.type.startsWith("resource.") && typeof node.data.name === "string"));

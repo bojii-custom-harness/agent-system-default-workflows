@@ -51,7 +51,11 @@ if (-not $validation.valid -or $validation.workflows -ne 11 -or $validation.syst
 $list = ConvertFrom-Json (Invoke-Cli @("list", "--catalog", $CatalogPath))
 if ($list.repository -ne "bojii-custom-harness/agent-system-default-workflows" -or $list.products.Count -ne 12) { throw "CLI list did not return all current products." }
 $generatorVersion = (Get-Content -Raw -Encoding UTF8 (Join-Path $FixtureRoot "workflows/workflow-generator.json") | ConvertFrom-Json).version
-if (@($list.products | Where-Object { $_.currentVersion -ne $(if ($_.id -eq "workflow-generator") { $generatorVersion } else { "2.0.0" }) }).Count -ne 0) { throw "CLI list returned a non-approved current version." }
+foreach ($product in $list.products) {
+  $sourcePath = if ($product.id -eq "system-skills") { "system-skills/manifest.json" } else { "workflows/$($product.id).json" }
+  $expectedVersion = (Get-Content -Raw -Encoding UTF8 (Join-Path $FixtureRoot $sourcePath) | ConvertFrom-Json).version
+  if ($product.currentVersion -ne $expectedVersion) { throw "CLI list returned a non-approved current version." }
+}
 
 $historyBefore = ConvertFrom-Json (Invoke-Cli @("history", "workflow-generator", "--catalog", $CatalogPath))
 if ($historyBefore.currentVersion -ne $generatorVersion -or $historyBefore.localTags.Count -ne 0) { throw "CLI history did not distinguish current source and published tags." }

@@ -35,8 +35,8 @@ test("released generator inventory ignores negative constraints and diagnostic n
     project: "test",
     resources: {
       agents: [], mcp: [],
-      tools: ["error_log_recent", "git_log", "browser_click", "browser_files_list"].map((name) => ({ name, scope: "global" })),
-      skills: [{ name: "browser", scope: "global" }, { name: "resource-authoring", scope: "global" }],
+      tools: ["error_log_recent", "git_log", "git_diff", "read", "browser_click", "browser_files_list"].map((name) => ({ name, scope: "global" })),
+      skills: [{ name: "report", scope: "global" }, { name: "browser", scope: "global" }, { name: "resource-authoring", scope: "global" }],
     },
   });
   try {
@@ -45,6 +45,11 @@ test("released generator inventory ignores negative constraints and diagnostic n
       request: "Only error_log_recent is needed. No browser, files, MCP, skills or delegation are needed. Every managed resource must contain a Resource Artifact.",
     }, { sessionID: "test-generator" });
     assert.deepEqual(JSON.parse(result.content).requiredMatches, []);
+    const review = await tool.execute({
+      project: "test",
+      request: "Review the PR diff supplied in the message. Report defects with file and line. Only the fixed error_log_recent diagnostic capability is needed.",
+    }, { sessionID: "review-generator" });
+    assert.deepEqual(JSON.parse(review.content).requiredMatches, []);
   } finally {
     globalThis.fetch = originalFetch;
   }

@@ -84,7 +84,7 @@ test("Workflow 與 System Skills 可獨立版本化、驗證並推送各自的�
   const products = new Map(listing.products.map((product) => [product.id, product.currentVersion]));
   assert.equal(products.get("workflow-generator"), workflowVersion);
   assert.equal(products.get("system-skills"), skillsVersion);
-  assert.equal(products.get("workflow-agent-writer"), "2.0.0");
+  assert.equal(products.get("workflow-agent-writer"), JSON.parse(await readFile(join(fixture.root, "workflows/workflow-agent-writer.json"), "utf8")).version);
 
   assert.match(invokeCli(fixture.root, ["publish", "workflow-generator", workflowVersion, "--remote", "origin"]), /created-and-pushed/);
   assert.match(invokeCli(fixture.root, ["publish", "system-skills", skillsVersion, "--remote", "origin"]), /created-and-pushed/);

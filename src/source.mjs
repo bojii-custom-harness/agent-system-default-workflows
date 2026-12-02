@@ -11,10 +11,23 @@ const HEX_SHA256 = /^[0-9a-f]{64}$/;
 // Reviewed post-baseline source revisions. Keep the original baseline immutable;
 // a version bump alone never authorizes arbitrary content changes.
 const REVIEWED_WORKFLOW_REVISIONS = {
-  "workflow-generator": {
+  "workflow-generator": [{
     minimumVersion: "2.0.1",
     canonicalSha256: "3a43389f76086e341f6b8efa96a33d151bc03f00150bfd190ed05076d3a76b8b",
-  },
+  }, {
+    minimumVersion: "2.0.2",
+      canonicalSha256: "9bfe27c17c947664496bf86aa5796a9f4f84dcac6aed967279597a3d97766b4b",
+  }],
+  "workflow-agent-writer": { minimumVersion: "2.0.1", canonicalSha256: "a25352567805c3bf21a9420bb04b890fd07fc11bb7d4c9b7026e195b4a518988" },
+  "workflow-command-writer": { minimumVersion: "2.0.1", canonicalSha256: "884041b73dffba8544769c674f7bb773f2700f04b4ae4ee0a856e7711fdaafce" },
+  "workflow-file-preview-editor": { minimumVersion: "2.0.1", canonicalSha256: "7e0955947cbc8ad647fbdac1388a0f707ac1e4f1e3714617e8afa9d2a372d53e" },
+  "workflow-node-prompt-writer": { minimumVersion: "2.0.1", canonicalSha256: "c848d46fa219b451dd5bd834c93ff563ac70db22cd6eed4f6a305ec9155ad60b" },
+  "workflow-plugin-finder": { minimumVersion: "2.0.1", canonicalSha256: "1980a39b5607069ab58974e6f209b05a56ae4df76e9a74cead65528d1782aaab" },
+  "workflow-skill-creator": { minimumVersion: "2.0.1", canonicalSha256: "35157cbcd004e91d061460c4685a28284fbc1f632f50a5077b25dcaadbf5740b" },
+  "workflow-skill-finder": { minimumVersion: "2.0.1", canonicalSha256: "6767f3e131af0c333156f30be18c805295a819b6701e3f2b46da5575f36a0a50" },
+  "workflow-skill-writer": { minimumVersion: "2.0.1", canonicalSha256: "83121dab1885cfe56b3acc19f9cdf6267e03423c598c5c31aaf11e24c6404a3c" },
+  "workflow-tool-writer": { minimumVersion: "2.0.1", canonicalSha256: "7f4803d6d3adbfd414b45943f4b712b66b3bc84f33a99d5596be3c69ecab30be" },
+  "workflow-updater": { minimumVersion: "2.0.1", canonicalSha256: "f68c0425641e506e3faa0dfe4d187fb60b5461d4445515b1651dd6229b6fdbf5" },
 };
 
 function sha256(bytes) {
@@ -126,8 +139,9 @@ export function validateSourceManifests({ sourceManifest, baseline, workflowMani
     const bytes = workflowFiles.get(workflow.id);
     const reviewed = REVIEWED_WORKFLOW_REVISIONS[workflow.id];
     const contentHash = canonicalHash({ ...workflow, version: base?.sourceVersion });
-    const reviewedContent = reviewed && compareSemVer(workflow.version, reviewed.minimumVersion) >= 0
-      && contentHash === reviewed.canonicalSha256;
+    const reviewedContent = (Array.isArray(reviewed) ? reviewed : [reviewed]).some((revision) => revision
+      && compareSemVer(workflow.version, revision.minimumVersion) >= 0
+      && contentHash === revision.canonicalSha256);
     if (!base || !item || base.uuid !== workflow.uuid || item.uuid !== workflow.uuid || item.version !== workflow.version
       || item.sourceVersion !== base.sourceVersion || item.file !== `workflows/${workflow.id}.json`
       || item.sha256 !== sha256(bytes) || !HEX_SHA256.test(base.canonicalSha256)

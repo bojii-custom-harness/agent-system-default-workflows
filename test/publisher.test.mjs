@@ -15,7 +15,7 @@ import { MemoryGitHub } from "./memory-github.mjs";
 
 async function getArtifacts(id = WORKFLOW_IDS[0], kind = "workflow") {
   const source = await loadSource(ROOT);
-  const tag = kind === "system-skills" ? "system-skills-2.0.0" : `${id}-2.0.0`;
+  const tag = kind === "system-skills" ? `system-skills-${source.skillsManifest.version}` : `${id}-${source.workflows.find((workflow) => workflow.id === id).version}`;
   return createReleaseArtifacts(source, tag, source.sourceManifest.sourceCommit);
 }
 
@@ -104,8 +104,8 @@ test("catalog compare-and-swap 遇到併發更新會重讀並保留每個 Releas
   const github = new MemoryGitHub();
   const source = await loadSource(ROOT);
   const artifacts = [
-    createReleaseArtifacts(source, `${WORKFLOW_IDS[0]}-2.0.0`, source.sourceManifest.sourceCommit),
-    createReleaseArtifacts(source, `${WORKFLOW_IDS[1]}-2.0.0`, source.sourceManifest.sourceCommit),
+    await getArtifacts(WORKFLOW_IDS[0]),
+    await getArtifacts(WORKFLOW_IDS[1]),
   ];
   const results = [];
   for (const item of artifacts) results.push(await publishRelease({ github, artifacts: item }));
@@ -153,7 +153,9 @@ test("catalog conflict is fail-closed; Release survives a failed catalog write a
 });
 
 test("發布腳本只接受核准 repo，並從已提交 tag 裝載驗證 source、補齊 assets/catalog", async (t) => {
-  const fixture = await makeGitFixture({ tags: ["workflow-generator-2.0.1", "system-skills-2.0.0"] });
+  const generator = await getArtifacts("workflow-generator");
+  const skills = await getArtifacts("system-skills", "system-skills");
+  const fixture = await makeGitFixture({ tags: [generator.tag, skills.tag] });
   t.after(() => rm(fixture.directory, { recursive: true, force: true }));
   const github = new MemoryGitHub();
   await assert.rejects(publishAllTags({ root: fixture.root, repository: "someone/else", github }), (error) => error.code === "PUBLISH_REPOSITORY_INVALID");
@@ -185,6 +187,6 @@ test("公開 bundle asset 是 deterministic JSON，含 manifest 與三個完整�
   assert.equal(metadata.sourceCommit, "7f5c7a56bce02501547e2933bbefd7f4a745f0b9");
   assert.equal(metadata.asset.sha256, artifacts.payload.sha256);
   const currentCatalog = JSON.parse(await readFile(join(ROOT, "catalog.json"), "utf8"));
-  assert.equal(currentCatalog.entries.length, 12);
-  assert.ok(currentCatalog.entries.every((entry) => entry.version === "2.0.0" && entry.channel === "stable"));
+  assert.equal(currentCatalog.entries.filter((entry) => entry.version === "2.0.0" && entry.channel === "stable").length, 12);
+  assert.equal(new Set(currentCatalog.entries.map((entry) => entry.tag)).size, currentCatalog.entries.length);
 });
