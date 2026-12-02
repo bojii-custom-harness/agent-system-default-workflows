@@ -25,6 +25,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-agent-bot-config",
+      "version": "1.0.0",
+      "channel": "stable",
+      "tag": "workflow-agent-bot-config-1.0.0",
+      "sourceCommit": "387856e2a97046c86383a4df99b02a8f5ff35255",
+      "assets": [
+        {
+          "name": "workflow-workflow-agent-bot-config-1.0.0.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-agent-bot-config-1.0.0/workflow-workflow-agent-bot-config-1.0.0.json",
+          "size": 3516,
+          "sha256": "a59b79022db3e99c9ad87a844162edc8127e0d15dda053465523632f83bcd644"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-agent-bot-config-1.0.0/release-metadata.json",
+          "size": 635,
+          "sha256": "92ca1613b5b6c42e16d007d02fa31f967bd01c12515433d222178aa12ab32381"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-agent-writer",
       "version": "2.0.0",
       "channel": "stable",
