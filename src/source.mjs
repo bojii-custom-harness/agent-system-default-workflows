@@ -3,11 +3,19 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { ContractError } from "./errors.mjs";
 import { CONTENT_VERSION, SOURCE_BASELINE_CANONICAL_SHA256, SOURCE_BASELINE_SCHEMA, SOURCE_MANIFEST_SCHEMA, SYSTEM_SKILL_IDS, WORKFLOW_IDS, WORKFLOW_MANIFEST_SCHEMA } from "./constants.mjs";
-import { parseSemVer } from "./semver.mjs";
+import { compareSemVer, parseSemVer } from "./semver.mjs";
 import { restoreSourceSkillVersion, validateSkillsManifest } from "./validators/system-skills.mjs";
 import { validateWorkflow } from "./validators/workflow.mjs";
 
 const HEX_SHA256 = /^[0-9a-f]{64}$/;
+// Reviewed post-baseline source revisions. Keep the original baseline immutable;
+// a version bump alone never authorizes arbitrary content changes.
+const REVIEWED_WORKFLOW_REVISIONS = {
+  "workflow-generator": {
+    minimumVersion: "2.0.1",
+    canonicalSha256: "3a43389f76086e341f6b8efa96a33d151bc03f00150bfd190ed05076d3a76b8b",
+  },
+};
 
 function sha256(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
@@ -116,10 +124,14 @@ export function validateSourceManifests({ sourceManifest, baseline, workflowMani
     const base = baselineById.get(workflow.id);
     const item = manifestById.get(workflow.id);
     const bytes = workflowFiles.get(workflow.id);
+    const reviewed = REVIEWED_WORKFLOW_REVISIONS[workflow.id];
+    const contentHash = canonicalHash({ ...workflow, version: base?.sourceVersion });
+    const reviewedContent = reviewed && compareSemVer(workflow.version, reviewed.minimumVersion) >= 0
+      && contentHash === reviewed.canonicalSha256;
     if (!base || !item || base.uuid !== workflow.uuid || item.uuid !== workflow.uuid || item.version !== workflow.version
       || item.sourceVersion !== base.sourceVersion || item.file !== `workflows/${workflow.id}.json`
       || item.sha256 !== sha256(bytes) || !HEX_SHA256.test(base.canonicalSha256)
-      || canonicalHash({ ...workflow, version: base.sourceVersion }) !== base.canonicalSha256) {
+      || (contentHash !== base.canonicalSha256 && !reviewedContent)) {
       throw new ContractError("WORKFLOW_SOURCE_DRIFT", `${workflow.id} differs from the pinned baseline beyond its approved version reset.`);
     }
   }

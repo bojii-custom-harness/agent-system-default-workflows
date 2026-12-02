@@ -50,27 +50,28 @@ if (-not $validation.valid -or $validation.workflows -ne 11 -or $validation.syst
 
 $list = ConvertFrom-Json (Invoke-Cli @("list", "--catalog", $CatalogPath))
 if ($list.repository -ne "bojii-custom-harness/agent-system-default-workflows" -or $list.products.Count -ne 12) { throw "CLI list did not return all current products." }
-if (@($list.products | Where-Object { $_.currentVersion -ne "2.0.0" }).Count -ne 0) { throw "CLI list returned a non-approved current version." }
+$generatorVersion = (Get-Content -Raw -Encoding UTF8 (Join-Path $FixtureRoot "workflows/workflow-generator.json") | ConvertFrom-Json).version
+if (@($list.products | Where-Object { $_.currentVersion -ne $(if ($_.id -eq "workflow-generator") { $generatorVersion } else { "2.0.0" }) }).Count -ne 0) { throw "CLI list returned a non-approved current version." }
 
 $historyBefore = ConvertFrom-Json (Invoke-Cli @("history", "workflow-generator", "--catalog", $CatalogPath))
-if ($historyBefore.currentVersion -ne "2.0.0" -or $historyBefore.localTags.Count -ne 0) { throw "CLI history did not distinguish current source and published tags." }
+if ($historyBefore.currentVersion -ne $generatorVersion -or $historyBefore.localTags.Count -ne 0) { throw "CLI history did not distinguish current source and published tags." }
 $dirtyBeforePublish = Invoke-Git $FixtureRoot @("status", "--porcelain=v1")
 if (-not [string]::IsNullOrWhiteSpace($dirtyBeforePublish)) { throw "Git source fixture must be clean before tag publication: $dirtyBeforePublish" }
 
-$published = ConvertFrom-Json (Invoke-Cli @("publish", "workflow-generator", "2.0.0", "--remote", "origin"))
+$published = ConvertFrom-Json (Invoke-Cli @("publish", "workflow-generator", $generatorVersion, "--remote", "origin"))
 if ($published.action -ne "created-and-pushed" -or $published.sourceCommit -notmatch "^[0-9a-f]{40}$") { throw "CLI did not push the exact approved source tag." }
-$repeat = ConvertFrom-Json (Invoke-Cli @("publish", "workflow-generator", "2.0.0", "--remote", "origin"))
+$repeat = ConvertFrom-Json (Invoke-Cli @("publish", "workflow-generator", $generatorVersion, "--remote", "origin"))
 if ($repeat.action -ne "already-published" -or $repeat.sourceCommit -ne $published.sourceCommit) { throw "Same-source CLI retry was not idempotent." }
 
 $historyAfter = ConvertFrom-Json (Invoke-Cli @("history", "workflow-generator", "--catalog", $CatalogPath))
-if ($historyAfter.localTags.Count -ne 1 -or $historyAfter.localTags[0].tag -ne "workflow-generator-2.0.0") { throw "CLI history did not report the pushed local tag." }
+if ($historyAfter.localTags.Count -ne 1 -or $historyAfter.localTags[0].tag -ne "workflow-generator-$generatorVersion") { throw "CLI history did not report the pushed local tag." }
 
 $invalidSemver = Invoke-Cli @("publish", "workflow-generator", "1.0", "--remote", "origin") 1
 if ($invalidSemver -notmatch "INVALID_SEMVER") { throw "CLI did not clearly reject malformed SemVer." }
 $invalidIdentity = Invoke-Cli @("publish", "unknown-workflow", "2.0.0", "--remote", "origin") 1
 if ($invalidIdentity -notmatch "PRODUCT_ID_INVALID") { throw "CLI did not clearly reject an unknown product ID." }
 
-$tag = "workflow-generator-2.0.0"
+$tag = "workflow-generator-$generatorVersion"
 [void](Invoke-BareGit @("update-ref", "-d", "refs/tags/$tag"))
 $conflictRoot = Join-Path (Split-Path -Parent $FixtureRoot) "conflicting-tag-clone"
 $null = & git clone --quiet $RemotePath $conflictRoot 2>&1
@@ -83,7 +84,7 @@ Set-Content -Path (Join-Path $conflictRoot "conflict-marker.txt") -Value "differ
 $conflictingCommit = (Invoke-Git $conflictRoot @("rev-parse", "HEAD")).Trim()
 [void](Invoke-Git $conflictRoot @("tag", $tag))
 [void](Invoke-Git $conflictRoot @("push", "origin", "refs/tags/${tag}:refs/tags/${tag}"))
-$conflict = Invoke-Cli @("publish", "workflow-generator", "2.0.0", "--remote", "origin") 1
+$conflict = Invoke-Cli @("publish", "workflow-generator", $generatorVersion, "--remote", "origin") 1
 if ($conflict -notmatch "TAG_CONFLICT") { throw "CLI did not reject a conflicting remote tag." }
 $remoteCommit = Invoke-BareGit @("rev-parse", "refs/tags/$tag^{commit}")
 if ($remoteCommit -ne $conflictingCommit) { throw "CLI modified the conflicting remote tag." }

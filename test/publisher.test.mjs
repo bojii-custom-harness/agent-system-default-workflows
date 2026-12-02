@@ -153,7 +153,7 @@ test("catalog conflict is fail-closed; Release survives a failed catalog write a
 });
 
 test("發布腳本只接受核准 repo，並從已提交 tag 裝載驗證 source、補齊 assets/catalog", async (t) => {
-  const fixture = await makeGitFixture({ tags: ["workflow-generator-2.0.0", "system-skills-2.0.0"] });
+  const fixture = await makeGitFixture({ tags: ["workflow-generator-2.0.1", "system-skills-2.0.0"] });
   t.after(() => rm(fixture.directory, { recursive: true, force: true }));
   const github = new MemoryGitHub();
   await assert.rejects(publishAllTags({ root: fixture.root, repository: "someone/else", github }), (error) => error.code === "PUBLISH_REPOSITORY_INVALID");

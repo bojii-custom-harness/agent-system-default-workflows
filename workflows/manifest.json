@@ -31,10 +31,10 @@
     {
       "id": "workflow-generator",
       "uuid": "00000000-0000-4000-8000-000000000004",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "sourceVersion": "0.0.30",
       "file": "workflows/workflow-generator.json",
-      "sha256": "da5426eea00b40ee63d6eb8a56210046cd3fc94964e8a7c79f3c7ea5a50755c6"
+      "sha256": "3b539c9181552c65e0c5d93d4ab1b0ae3a5ff9b33121a769a7b205b0ce2d4162"
     },
     {
       "id": "workflow-node-prompt-writer",
