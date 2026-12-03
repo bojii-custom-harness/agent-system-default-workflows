@@ -10,7 +10,7 @@ import { ROOT } from "./helpers.mjs";
 
 test("來源 inventory、Workflow graph/resource fingerprints 與 Skills baseline 完整吻合", async () => {
   const source = await loadSource(ROOT);
-  assert.equal(source.workflows.length, 11);
+  assert.equal(source.workflows.length, 12);
   assert.deepEqual(source.workflows.map((workflow) => workflow.id).sort(), [...WORKFLOW_IDS].sort());
   assert.equal(source.sourceManifest.sourceCommit, "7f5c7a56bce02501547e2933bbefd7f4a745f0b9");
   assert.equal(source.sourceManifest.workflowGeneratorSourceVersion, "0.0.30");
@@ -32,8 +32,8 @@ test("來源 inventory、Workflow graph/resource fingerprints 與 Skills baselin
     assert.equal(source.workflowManifest.workflows.find((item) => item.id === workflow.id)?.uuid, workflow.uuid);
     assert.ok(workflow.nodes.length > 0);
     assert.ok(workflow.nodes.some((node) => node.type.startsWith("resource.") && typeof node.data.name === "string"));
-    if (workflow.id === "workflow-agent-bot-config") {
-      assert.equal(workflow.uuid, "00000000-0000-4000-8000-000000000014");
+    if (["workflow-agent-bot-config", "workflow-mcp-finder"].includes(workflow.id)) {
+      assert.equal(workflow.uuid, workflow.id === "workflow-mcp-finder" ? "00000000-0000-4000-8000-000000000015" : "00000000-0000-4000-8000-000000000014");
       assert.equal(source.baseline.workflows.some((entry) => entry.id === workflow.id), false);
     } else {
       assert.ok(source.baseline.workflows.some((entry) => entry.id === workflow.id && entry.uuid === workflow.uuid));

@@ -46,10 +46,10 @@ function Invoke-BareGit {
 
 if ((Invoke-Cli @("--version")) -ne "1.4.1") { throw "CLI package version is not 1.4.1." }
 $validation = ConvertFrom-Json (Invoke-Cli @("validate"))
-if (-not $validation.valid -or $validation.workflows -ne 11 -or $validation.systemSkills -ne 3) { throw "CLI source validation result is incomplete." }
+if (-not $validation.valid -or $validation.workflows -ne 12 -or $validation.systemSkills -ne 3) { throw "CLI source validation result is incomplete." }
 
 $list = ConvertFrom-Json (Invoke-Cli @("list", "--catalog", $CatalogPath))
-if ($list.repository -ne "bojii-custom-harness/agent-system-default-workflows" -or $list.products.Count -ne 12) { throw "CLI list did not return all current products." }
+if ($list.repository -ne "bojii-custom-harness/agent-system-default-workflows" -or $list.products.Count -ne 13) { throw "CLI list did not return all current products." }
 $generatorVersion = (Get-Content -Raw -Encoding UTF8 (Join-Path $FixtureRoot "workflows/workflow-generator.json") | ConvertFrom-Json).version
 foreach ($product in $list.products) {
   $sourcePath = if ($product.id -eq "system-skills") { "system-skills/manifest.json" } else { "workflows/$($product.id).json" }

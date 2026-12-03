@@ -7,6 +7,7 @@ export const WORKFLOW_IDS = Object.freeze([
   "workflow-command-writer",
   "workflow-file-preview-editor",
   "workflow-generator",
+  "workflow-mcp-finder",
   "workflow-node-prompt-writer",
   "workflow-plugin-finder",
   "workflow-skill-creator",

@@ -6,11 +6,12 @@ const specifications = {
   "workflow-updater": "Read the current resourceFiles from context. Return only changed or added native files. Preserve unrelated file bytes and ordered rules. Explicit removals go in workflow.yaml remove as managed resource paths. Backend owns revision checks and builds the update patch.",
   "workflow-agent-writer": "Read agentContext and the connected native resource files before editing the bound Agent. Follow the Skill's Single-Agent configuration editing procedure. Update only the target and its capabilities; prefer existing resources, or create separately named Agent/Tool/Skill copies. Every resulting direct Subagent must be described in the target prompt and authorized. Return complete native Markdown.",
   "workflow-command-writer": "Write the bound Command's complete native Markdown file. Select its existing Agent in frontmatter; put the executable prompt in the Markdown body and pass $ARGUMENTS as needed.",
-  "workflow-tool-writer": "Write the bound custom Tool's complete TypeScript or JavaScript source file. Export a V2 tool definition with description, JSON Schema input, and execute(input, context) returning content. Pass context.signal to cancellable I/O. Backend packages the source as a Tool node.",
-  "workflow-skill-writer": "Write the bound Skill's complete SKILL.md with name/description frontmatter and instructions. Put required scripts/references/assets in additional files under that Skill's directory.",
+  "workflow-tool-writer": "Make the requested scenario-specific adjustment to the bound Tool. Read its existing source first and follow the Skill's Bound Tool and Skill adjustments procedure. Return the complete changed native source, preserving unrelated behavior and resources.",
+  "workflow-skill-writer": "Make the requested scenario-specific adjustment to the bound Skill. Read its existing SKILL.md and attachments first and follow the Skill's Bound Tool and Skill adjustments procedure. Preserve unrelated instructions and attachments.",
   "workflow-skill-creator": "Create a complete SKILL.md and any required scripts/references/assets. Use the requested Skill identity and scenario; all attachments belong under .opencode/skills/<name>/.",
-  "workflow-skill-finder": "Find remote Skills using the available verified inventory and remote documentation. Return workflow.yaml skills entries containing exact name and source. Reuse actual sources; explain any discovery failure rather than fabricating a Skill. Backend turns each selection into an install-reference node.",
+  "workflow-skill-finder": "Accept any CLI command, URL or scenario as Skill discovery input. Follow the Skill discovery from CLI input procedure and the context skillDiscovery contract. Resolve the actual installer documentation and verified source; return workflow.yaml selections or original native Skill files. Project only. Backend turns selections into JSON nodes.",
   "workflow-plugin-finder": "Find a published OpenCode V2 Plugin from verified inventory or its official documentation. Return its remote package in opencode.json plugins (package string or package/options). Select Tools, Agents, Skills and MCP servers through workflow.yaml references only when they exist in the verified inventory. Plugin contributions belong to the package and are not locally authored.",
+  "workflow-mcp-finder": "Find an existing published MCP service or adjust the bound MCP node's configuration from the user's scenario. Read official OpenCode MCP documentation and follow the Skill's MCP configuration discovery procedure. Return native opencode.json mcp.servers; backend creates JSON nodes. Do not implement a server.",
   "workflow-file-preview-editor": "Revise the supplied file according to the request and return its complete native contents in a named file block. Preserve unrelated contents and file format. Backend owns packaging and validation.",
 };
 const contract = `
@@ -70,6 +71,9 @@ const skillContent = await readFile(new URL("../skills/native-resource-authoring
 const updatingInstructions = await readFile(new URL("../skills/native-resource-authoring/updating.md", import.meta.url), "utf8");
 const lifecycleInstructions = await readFile(new URL("../skills/native-resource-authoring/workflow-lifecycle.md", import.meta.url), "utf8");
 const agentWriterInstructions = await readFile(new URL("../skills/native-resource-authoring/agent-writer.md", import.meta.url), "utf8");
+const adjustments = await readFile(new URL("../skills/native-resource-authoring/resource-adjustments.md", import.meta.url), "utf8");
+const skillDiscovery = await readFile(new URL("../skills/native-resource-authoring/skill-discovery.md", import.meta.url), "utf8");
+const serviceDiscovery = await readFile(new URL("../skills/native-resource-authoring/service-discovery.md", import.meta.url), "utf8");
 const manifestPath = new URL("../workflows/manifest.json", import.meta.url);
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 for (const [id, task] of Object.entries(specifications)) {
@@ -79,7 +83,7 @@ for (const [id, task] of Object.entries(specifications)) {
   const toolNames = ["workflow-system-context", "workflow-authoring-inventory-v3", "error_log_recent", "webfetch", "websearch"];
   const workflow = {
     schemaVersion: "agent-system.workflow.v3", id, uuid: previous.uuid,
-    version: id === "workflow-updater" ? "4.0.3" : ["workflow-generator", "workflow-agent-writer"].includes(id) ? "4.0.2" : "4.0.1", name: previous.name, description: id === "workflow-agent-writer" ? "依目前 Agent、相連入口與子代理職責及使用者情境更新單一 Agent 原生配置，優先復用既有資源。" : previous.description,
+    version: id === "workflow-mcp-finder" ? "1.0.0" : id === "workflow-updater" ? "4.0.3" : ["workflow-generator", "workflow-agent-writer", "workflow-tool-writer", "workflow-skill-writer", "workflow-skill-finder", "workflow-plugin-finder"].includes(id) ? "4.0.2" : "4.0.1", name: previous.name, description: id === "workflow-agent-writer" ? "依目前 Agent、相連入口與子代理職責及使用者情境更新單一 Agent 原生配置，優先復用既有資源。" : previous.description,
     scope: "global",
     nodes: [
       { id: "command", type: "resource.command", position: { x: 0, y: 0 }, data: {
@@ -88,13 +92,16 @@ for (const [id, task] of Object.entries(specifications)) {
       } },
       { id: "author", type: "resource.agent", position: { x: 320, y: 0 }, data: {
         mode: "managed", name: author, scope: "global",
-        content: `---\ndescription: Native resource file author\nmode: primary\npermissions:\n  - action: "*"\n    resource: "*"\n    effect: deny\n${toolNames.map((name) => `  - action: ${name}\n    resource: "*"\n    effect: allow`).join("\n")}\n  - action: skill\n    resource: native-resource-authoring\n    effect: allow\n---\n${task}\n${contract}`,
+        content: `---\ndescription: Native resource file author\nmode: primary\npermissions:\n  - action: "*"\n    resource: "*"\n    effect: deny\n${toolNames.map((name) => `  - action: ${name}\n    resource: "*"\n    effect: allow`).join("\n")}\n  - action: skill\n    resource: native-resource-authoring\n    effect: allow\n---\n${task}\n${id === "workflow-mcp-finder" ? contract.replace("with remote type and URL", "with a documented local command array or remote type and URL") : contract}`,
       } },
       { id: "authoring-skill", type: "resource.skill", position: { x: 640, y: 800 }, data: {
         mode: "managed", name: "native-resource-authoring", scope: "global",
         content: id === "workflow-updater" ? `${skillContent}\n${updatingInstructions}\n${lifecycleInstructions}`
           : id === "workflow-generator" ? `${skillContent}\n${lifecycleInstructions}`
-            : id === "workflow-agent-writer" ? `${skillContent}\n${agentWriterInstructions}` : skillContent,
+            : id === "workflow-agent-writer" ? `${skillContent}\n${agentWriterInstructions}`
+              : ["workflow-tool-writer", "workflow-skill-writer"].includes(id) ? `${skillContent}\n${adjustments}`
+                : id === "workflow-skill-finder" ? `${skillContent}\n${skillDiscovery}`
+                  : ["workflow-plugin-finder", "workflow-mcp-finder"].includes(id) ? `${skillContent}\n${serviceDiscovery}` : skillContent,
       } },
       ...toolNames.map((name, index) => ({ id: `tool-${index}`, type: "resource.tool", position: { x: 640, y: index * 160 }, data: { mode: "reference", name, scope: "global" } })),
     ],

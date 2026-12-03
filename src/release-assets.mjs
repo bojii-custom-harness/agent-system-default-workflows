@@ -57,9 +57,9 @@ export async function loadSourceAtCommit(repositoryRoot, commit, readGitFile) {
   const sourceManifest = JSON.parse((await reader("source.json")).toString("utf8"));
   const workflowManifest = JSON.parse((await reader("workflows/manifest.json")).toString("utf8"));
   const workflowIds = sourceManifest.workflowCount === 11
-    ? WORKFLOW_IDS.filter((id) => id !== (workflowManifest.workflows.some((item) => item.id === "workflow-agent-bot-config")
+    ? WORKFLOW_IDS.filter((id) => id !== "workflow-mcp-finder" && id !== (workflowManifest.workflows.some((item) => item.id === "workflow-agent-bot-config")
       ? "workflow-node-prompt-writer" : "workflow-agent-bot-config"))
-    : WORKFLOW_IDS;
+    : WORKFLOW_IDS.filter((id) => id !== (workflowManifest.workflows.some((item) => item.id === "workflow-mcp-finder") ? "workflow-node-prompt-writer" : "workflow-mcp-finder"));
   for (const id of workflowIds) {
     const bytes = await reader(`workflows/${id}.json`);
     const workflow = JSON.parse(bytes.toString("utf8"));

@@ -14,6 +14,11 @@ const ADDITIONAL_WORKFLOW_BASELINES = [{
   uuid: "00000000-0000-4000-8000-000000000014",
   sourceVersion: "1.0.0",
   canonicalSha256: "68825e078b99e274dc2659ff455bc840b49654e3790bd1137102572ae51513ee",
+}, {
+  id: "workflow-mcp-finder",
+  uuid: "00000000-0000-4000-8000-000000000015",
+  sourceVersion: "1.0.0",
+  canonicalSha256: "656b97d18310d5bee40ac1e143c12e8d88793d87fb254f34184000092fe4ba5b",
 }];
 // Reviewed post-baseline source revisions. Keep the original baseline immutable;
 // a version bump alone never authorizes arbitrary content changes.
@@ -129,6 +134,15 @@ REVIEWED_WORKFLOW_REVISIONS["workflow-agent-writer"].push({
   canonicalSha256: "40a8c98bff713d7cbf7cea9c459fdb6ca754d93ac00c57b16bce7478ffbeafd3",
 });
 
+for (const [id, canonicalSha256] of Object.entries({
+  "workflow-tool-writer": "2792b5dc91592690fd5b3bf9194360d5fd3c208d4188984593321255de69766a",
+  "workflow-skill-writer": "a1e53c0f0e131c6c081086f24758cfcccbc6669624f64b47ef0ce11820c96f63",
+  "workflow-skill-finder": "289499cd41125c13069da897d5735a7d680af4ce6a0815c02c86f940140f6240",
+  "workflow-plugin-finder": "a9dda61aa886c17b2640073f97d12360cf94f266540d41999da6bb4b40193e5b",
+})) {
+  REVIEWED_WORKFLOW_REVISIONS[id].push({ minimumVersion: "4.0.2", canonicalSha256 });
+}
+
 const REVIEWED_SKILL_REVISIONS = {
   "workflow-assembly": {
     minimumVersion: "2.0.1",
@@ -211,9 +225,9 @@ export async function loadSource(rootPath) {
 export function validateSourceManifests({ sourceManifest, baseline, workflowManifest, workflows, workflowFiles, skillFiles, skillsManifest }, { historical = false } = {}) {
   const workflowIds = !historical ? ACTIVE_WORKFLOW_IDS
     : sourceManifest?.workflowCount === 11
-      ? WORKFLOW_IDS.filter((id) => id !== (workflowManifest?.workflows?.some((item) => item.id === "workflow-agent-bot-config")
+      ? WORKFLOW_IDS.filter((id) => id !== "workflow-mcp-finder" && id !== (workflowManifest?.workflows?.some((item) => item.id === "workflow-agent-bot-config")
         ? "workflow-node-prompt-writer" : "workflow-agent-bot-config"))
-      : WORKFLOW_IDS;
+       : WORKFLOW_IDS.filter((id) => id !== (workflowManifest?.workflows?.some((item) => item.id === "workflow-mcp-finder") ? "workflow-node-prompt-writer" : "workflow-mcp-finder"));
   if (!isRecord(sourceManifest)) throw new ContractError("SOURCE_MANIFEST_INVALID", "Source manifest must be a JSON object.");
   exactKeys(sourceManifest, ["schemaVersion", "sourceRepository", "sourceCommit", "workflowCount", "systemSkillIds", "workflowGeneratorSourceVersion", "systemSkillsSourceVersion", "contentVersion"], "Source manifest");
   if (sourceManifest.schemaVersion !== SOURCE_MANIFEST_SCHEMA
