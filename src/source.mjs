@@ -143,6 +143,11 @@ for (const [id, canonicalSha256] of Object.entries({
   REVIEWED_WORKFLOW_REVISIONS[id].push({ minimumVersion: "4.0.2", canonicalSha256 });
 }
 
+REVIEWED_WORKFLOW_REVISIONS["workflow-plugin-finder"].push({
+  minimumVersion: "4.0.3",
+  canonicalSha256: "66fe089d3fb389fff5e3ea084f53ca2a7351aa71d328ebc1a42187d48b944de1",
+});
+
 const REVIEWED_SKILL_REVISIONS = {
   "workflow-assembly": {
     minimumVersion: "2.0.1",

@@ -10,7 +10,7 @@ const specifications = {
   "workflow-skill-writer": "Make the requested scenario-specific adjustment to the bound Skill. Read its existing SKILL.md and attachments first and follow the Skill's Bound Tool and Skill adjustments procedure. Preserve unrelated instructions and attachments.",
   "workflow-skill-creator": "Create a complete SKILL.md and any required scripts/references/assets. Use the requested Skill identity and scenario; all attachments belong under .opencode/skills/<name>/.",
   "workflow-skill-finder": "Accept any CLI command, URL or scenario as Skill discovery input. Follow the Skill discovery from CLI input procedure and the context skillDiscovery contract. Resolve the actual installer documentation and verified source; return workflow.yaml selections or original native Skill files. Project only. Backend turns selections into JSON nodes.",
-  "workflow-plugin-finder": "Find a published OpenCode V2 Plugin from verified inventory or its official documentation. Return its remote package in opencode.json plugins (package string or package/options). Select Tools, Agents, Skills and MCP servers through workflow.yaml references only when they exist in the verified inventory. Plugin contributions belong to the package and are not locally authored.",
+  "workflow-plugin-finder": "Follow the Skill's Plugin installation and discovery procedure. Resolve official OpenCode V2 package configuration, import the explicitly authorized package, inspect and register actual contributions, refresh inventory, then return workflow.yaml references for the installed Plugin and requested Skills, Agents, Tools and MCP servers. Preserve package ownership. Configuration output alone does not complete an installation request.",
   "workflow-file-preview-editor": "Revise the supplied file according to the request and return its complete native contents in a named file block. Preserve unrelated contents and file format. Backend owns packaging and validation.",
 };
 const contract = `
@@ -76,13 +76,18 @@ const serviceDiscovery = await readFile(new URL("../skills/native-resource-autho
 const manifestPath = new URL("../workflows/manifest.json", import.meta.url);
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 for (const [id, task] of Object.entries(specifications)) {
+  if (process.argv[2] && process.argv[2] !== id) continue;
   const path = new URL(`../workflows/${id}.json`, import.meta.url);
   const previous = JSON.parse(await readFile(path, "utf8"));
   const author = `${id}-files-v1`;
   const toolNames = ["workflow-system-context", "workflow-authoring-inventory-v3", "error_log_recent", "webfetch", "websearch"];
+  if (id === "workflow-plugin-finder") toolNames.push("find-plugin-import-v3", "find-plugin-register", "find-plugin-parameters-v2");
+  const authorContract = id === "workflow-plugin-finder"
+    ? contract.replace("Never execute the future custom Workflow,\ninstall packages, modify Main config, or publish as part of authoring.", "Use the Plugin Skill procedure to import only the explicitly authorized package through find-plugin-import-v3; preserve its Project and target isolation. Do not execute the future Workflow or publish it.")
+    : contract;
   const workflow = {
     schemaVersion: "agent-system.workflow.v3", id, uuid: previous.uuid,
-    version: id === "workflow-mcp-finder" ? "1.0.0" : id === "workflow-updater" ? "4.0.3" : ["workflow-generator", "workflow-agent-writer", "workflow-tool-writer", "workflow-skill-writer", "workflow-skill-finder", "workflow-plugin-finder"].includes(id) ? "4.0.2" : "4.0.1", name: previous.name, description: id === "workflow-agent-writer" ? "依目前 Agent、相連入口與子代理職責及使用者情境更新單一 Agent 原生配置，優先復用既有資源。" : previous.description,
+    version: ["workflow-updater", "workflow-plugin-finder"].includes(id) ? "4.0.3" : ["workflow-generator", "workflow-agent-writer", "workflow-tool-writer", "workflow-skill-writer", "workflow-skill-finder"].includes(id) ? "4.0.2" : "4.0.1", name: previous.name, description: id === "workflow-agent-writer" ? "依目前 Agent、相連入口與子代理職責及使用者情境更新單一 Agent 原生配置，優先復用既有資源。" : previous.description,
     scope: "global",
     nodes: [
       { id: "command", type: "resource.command", position: { x: 0, y: 0 }, data: {
@@ -91,7 +96,7 @@ for (const [id, task] of Object.entries(specifications)) {
       } },
       { id: "author", type: "resource.agent", position: { x: 320, y: 0 }, data: {
         mode: "managed", name: author, scope: "global",
-        content: `---\ndescription: Native resource file author\nmode: primary\npermissions:\n  - action: "*"\n    resource: "*"\n    effect: deny\n${toolNames.map((name) => `  - action: ${name}\n    resource: "*"\n    effect: allow`).join("\n")}\n  - action: skill\n    resource: native-resource-authoring\n    effect: allow\n---\n${task}\n${id === "workflow-mcp-finder" ? contract.replace("with remote type and URL", "with a documented local command array or remote type and URL") : contract}`,
+        content: `---\ndescription: Native resource file author\nmode: primary\npermissions:\n  - action: "*"\n    resource: "*"\n    effect: deny\n${toolNames.map((name) => `  - action: ${name}\n    resource: "*"\n    effect: allow`).join("\n")}\n  - action: skill\n    resource: native-resource-authoring\n    effect: allow\n---\n${task}\n${authorContract}`,
       } },
       { id: "authoring-skill", type: "resource.skill", position: { x: 640, y: 800 }, data: {
         mode: "managed", name: "native-resource-authoring", scope: "global",

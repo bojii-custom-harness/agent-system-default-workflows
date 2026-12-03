@@ -47,10 +47,10 @@
     {
       "id": "workflow-plugin-finder",
       "uuid": "00000000-0000-4000-8000-000000000007",
-      "version": "4.0.2",
+      "version": "4.0.3",
       "sourceVersion": "0.1.9",
       "file": "workflows/workflow-plugin-finder.json",
-      "sha256": "53fc7a135b64f41af74104406c7eff2961f67e153a1b96615e6db3ae2046aa08"
+      "sha256": "a3ce29ce7ea6348572986eef0bb4b6ddeba174991f3615c860a28f09c887d3ae"
     },
     {
       "id": "workflow-skill-creator",
