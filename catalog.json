@@ -968,6 +968,28 @@
           "sha256": "e41712d3221d23237eebc281fc47c448360f0499a51fefbac23de80ac3c40a01"
         }
       ]
+    },
+    {
+      "kind": "workflow",
+      "id": "workflow-updater",
+      "version": "3.0.0",
+      "channel": "stable",
+      "tag": "workflow-updater-3.0.0",
+      "sourceCommit": "83aaa457d6b1c0596810c2d0322c2487cb15895f",
+      "assets": [
+        {
+          "name": "workflow-workflow-updater-3.0.0.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-updater-3.0.0/workflow-workflow-updater-3.0.0.json",
+          "size": 7459,
+          "sha256": "0b3a44b65acd538854771fcb34f1677dc574463640f2d55251d5b591e893ce9c"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-updater-3.0.0/release-metadata.json",
+          "size": 590,
+          "sha256": "9419d83eeceff0a20856576cbc69236341dbd8aba5f5c9e95632a1fbb0f0f4c4"
+        }
+      ]
     }
   ]
 }
