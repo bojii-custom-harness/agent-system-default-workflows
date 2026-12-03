@@ -16,6 +16,7 @@ const specifications = {
 };
 const contract = `
 ## Process
+0. Load the native-resource-authoring Skill before authoring any resource files.
 1. Read workflow-system-context with the bound project. It contains the request,
    target file, and current native resource files.
 2. Read workflow-authoring-inventory-v3 to identify existing Tools, Skills,
@@ -66,17 +67,17 @@ edges and runs canonical validation. Never execute the future custom Workflow,
 install packages, modify Main config, or publish as part of authoring. On a real
 tool/provider failure call error_log_recent and report the actual failure.
 `;
+const skillContent = await readFile(new URL("../skills/native-resource-authoring/SKILL.md", import.meta.url), "utf8");
 const manifestPath = new URL("../workflows/manifest.json", import.meta.url);
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 for (const [id, task] of Object.entries(specifications)) {
   const path = new URL(`../workflows/${id}.json`, import.meta.url);
   const previous = JSON.parse(await readFile(path, "utf8"));
   const author = `${id}-files-v1`;
-  const toolNames = ["workflow-system-context", "workflow-authoring-inventory-v3", "error_log_recent",
-    ...(["workflow-plugin-finder", "workflow-skill-finder"].includes(id) ? ["webfetch", "websearch"] : [])];
+  const toolNames = ["workflow-system-context", "workflow-authoring-inventory-v3", "error_log_recent", "webfetch", "websearch"];
   const workflow = {
     schemaVersion: "agent-system.workflow.v3", id, uuid: previous.uuid,
-    version: "4.0.0", name: previous.name, description: previous.description,
+    version: "4.0.1", name: previous.name, description: previous.description,
     scope: "global",
     nodes: [
       { id: "command", type: "resource.command", position: { x: 0, y: 0 }, data: {
@@ -85,12 +86,16 @@ for (const [id, task] of Object.entries(specifications)) {
       } },
       { id: "author", type: "resource.agent", position: { x: 320, y: 0 }, data: {
         mode: "managed", name: author, scope: "global",
-        content: `---\ndescription: Native resource file author\nmode: primary\npermissions:\n  - action: "*"\n    resource: "*"\n    effect: deny\n${toolNames.map((name) => `  - action: ${name}\n    resource: "*"\n    effect: allow`).join("\n")}\n---\n${task}\n${contract}`,
+        content: `---\ndescription: Native resource file author\nmode: primary\npermissions:\n  - action: "*"\n    resource: "*"\n    effect: deny\n${toolNames.map((name) => `  - action: ${name}\n    resource: "*"\n    effect: allow`).join("\n")}\n  - action: skill\n    resource: native-resource-authoring\n    effect: allow\n---\n${task}\n${contract}`,
+      } },
+      { id: "authoring-skill", type: "resource.skill", position: { x: 640, y: 800 }, data: {
+        mode: "managed", name: "native-resource-authoring", scope: "global", content: skillContent,
       } },
       ...toolNames.map((name, index) => ({ id: `tool-${index}`, type: "resource.tool", position: { x: 640, y: index * 160 }, data: { mode: "reference", name, scope: "global" } })),
     ],
     edges: [
       { id: "entry", source: "command", target: "author", kind: "capability", sourceHandle: "capability", targetHandle: "agent" },
+      { id: "authoring-skill-capability", source: "authoring-skill", target: "author", kind: "capability", sourceHandle: "capability", targetHandle: "capability" },
       ...toolNames.map((_, index) => ({ id: `capability-${index}`, source: `tool-${index}`, target: "author", kind: "capability", sourceHandle: "capability", targetHandle: "capability" })),
     ],
     metadata: { ...previous.metadata, system: true, deletable: false, authoringContract: "native-files-v1" },

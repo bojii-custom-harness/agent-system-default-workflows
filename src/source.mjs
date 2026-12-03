@@ -95,6 +95,23 @@ for (const [id, canonicalSha256] of Object.entries(NATIVE_FILE_WORKFLOW_REVISION
     { minimumVersion: "4.0.0", canonicalSha256 }];
 }
 
+const NATIVE_SKILL_WORKFLOW_REVISIONS = {
+  "workflow-agent-writer": "ab21a7df51ee639001fbd12876241fdf23bb2a66718e1b65b2537d1b3e788d7e",
+  "workflow-command-writer": "f808e53bde48d683eee58c0c42b64eb94054f1ad5e16e9ab967dfdf47682cb4f",
+  "workflow-file-preview-editor": "ceb332eaa93a181acd36b485301f7d25489387ae51549c4459af48207a560a80",
+  "workflow-generator": "1a5be918410a9b485bb086e11008c6836d6acd4b9ce311bfde79240f3398d243",
+  "workflow-node-prompt-writer": "369a531749ed16603d14e2fdcc4aa0812b995de7e6b8420f37d61d66c63523b1",
+  "workflow-plugin-finder": "080251341770d280c0625eb7319b84f1e699a5beef2d13343e48699f48911d28",
+  "workflow-skill-creator": "6804c7f2944abd1ecf6c3843fd3323d91604997baac62db2625aa28090b67daa",
+  "workflow-skill-finder": "0988595e01aa1b088df2dded4208f5388f4f94c9b2e72a24e7324c69a5cb12f2",
+  "workflow-skill-writer": "63aea38b0ea88f35db3a954fcf84efd0346e1bbe35e46d7d7abfff663529b013",
+  "workflow-tool-writer": "e835faf2a38968ec5920d9cf09c0abe7ccbcf89baa0f4568b119eff717cab8a3",
+  "workflow-updater": "83daf8001d7d3a9f32c465daa8391f34c85b425ab66f51b65d6731ec32f7228c",
+};
+for (const [id, canonicalSha256] of Object.entries(NATIVE_SKILL_WORKFLOW_REVISIONS)) {
+  REVIEWED_WORKFLOW_REVISIONS[id].push({ minimumVersion: "4.0.1", canonicalSha256 });
+}
+
 const REVIEWED_SKILL_REVISIONS = {
   "workflow-assembly": {
     minimumVersion: "2.0.1",

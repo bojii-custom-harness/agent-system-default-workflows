@@ -15,90 +15,90 @@
     {
       "id": "workflow-agent-writer",
       "uuid": "00000000-0000-4000-8000-000000000001",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceVersion": "0.0.9",
       "file": "workflows/workflow-agent-writer.json",
-      "sha256": "8a149ce62d9db4a02e6387d0663ca3990d3dabd302ed537eb765130070205de0"
+      "sha256": "c727162a30208548db9e2712caaae9f80755378e3f38ec460da315bb622fca89"
     },
     {
       "id": "workflow-command-writer",
       "uuid": "00000000-0000-4000-8000-000000000002",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceVersion": "0.0.9",
       "file": "workflows/workflow-command-writer.json",
-      "sha256": "88d0b0e83222a05757f9caeeb8e36686a34228b28c668ca58c31c1dc7a9b47cd"
+      "sha256": "17c6123ba84635a225e5ce37568b22db466c415c56fc47fbd2852b140b8f48f5"
     },
     {
       "id": "workflow-file-preview-editor",
       "uuid": "00000000-0000-4000-8000-000000000003",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceVersion": "0.0.8",
       "file": "workflows/workflow-file-preview-editor.json",
-      "sha256": "a11db350d68af105386cca0463d08be5d06f45fc1082445ca9228aefd771b7f3"
+      "sha256": "3a597a6fc274f77bb8d5efd2d0fa9169871dd9a8ca7d6e01b9eb3cde73b5a4c3"
     },
     {
       "id": "workflow-generator",
       "uuid": "00000000-0000-4000-8000-000000000004",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceVersion": "0.0.30",
       "file": "workflows/workflow-generator.json",
-      "sha256": "3a7b92f73de53c8386f2fe67e9c6f7758b8a847e4b669f25df4807709f2c54e0"
+      "sha256": "b216102345437e18c74e6b8f34242c17510730562b40e6e32aa8cf6f2ff2f595"
     },
     {
       "id": "workflow-node-prompt-writer",
       "uuid": "00000000-0000-4000-8000-000000000006",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceVersion": "0.0.9",
       "file": "workflows/workflow-node-prompt-writer.json",
-      "sha256": "8f5329d7d369afb52e8ab2ec57cf3936f567c9c4b4e69270af9675c3494d2a2c"
+      "sha256": "8e9fb45063847b632480bfbb26d65347ecd5db16797f56e6dea11707f08dd188"
     },
     {
       "id": "workflow-plugin-finder",
       "uuid": "00000000-0000-4000-8000-000000000007",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceVersion": "0.1.9",
       "file": "workflows/workflow-plugin-finder.json",
-      "sha256": "bce37463ee4c3ea014d6d058d0b6bd8eb207b53c05d98882280c48265ac654d2"
+      "sha256": "825c4ec8b5a3ba21aaf3ce69e49f4f2df493d0644cd4aa348d6b1bf43eb98c6b"
     },
     {
       "id": "workflow-skill-creator",
       "uuid": "00000000-0000-4000-8000-000000000009",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceVersion": "0.0.9",
       "file": "workflows/workflow-skill-creator.json",
-      "sha256": "c0fe2c572b799eb026f082d1ccaa2e8ccc6d8f9e87b6d87d28e3ea8c8b3d2a4d"
+      "sha256": "044dae55d340e90fc338caa77c3a3e52b80afd8a1d444361abf10fe8764ee54c"
     },
     {
       "id": "workflow-skill-finder",
       "uuid": "00000000-0000-4000-8000-000000000010",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceVersion": "0.1.3",
       "file": "workflows/workflow-skill-finder.json",
-      "sha256": "0235bf8b438e603eb635129be46e3482079b8b5722f3686be021de4f4f4b99b1"
+      "sha256": "17ab665c3c810e2179fce316db051f43ccc493bb2ed35d9915e22a7275f90249"
     },
     {
       "id": "workflow-skill-writer",
       "uuid": "00000000-0000-4000-8000-000000000011",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceVersion": "0.0.9",
       "file": "workflows/workflow-skill-writer.json",
-      "sha256": "23181e6395cdcb02f1586a60b0b27b20030351ce6400630902f19e62e2a85743"
+      "sha256": "279556daa91ea6513ecc09ccca592a5bdec783faf9ee262a9a2bc37da228d89d"
     },
     {
       "id": "workflow-tool-writer",
       "uuid": "00000000-0000-4000-8000-000000000012",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceVersion": "0.0.9",
       "file": "workflows/workflow-tool-writer.json",
-      "sha256": "869ad2e94e1f93a566263f0f1a385a2fe125d14471370da03416dd411dc0f51a"
+      "sha256": "da1187f33985b181b3d3a11c43fde7552e7be44b29a4629a1b57cf4d72ef6117"
     },
     {
       "id": "workflow-updater",
       "uuid": "00000000-0000-4000-8000-000000000013",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "sourceVersion": "0.0.13",
       "file": "workflows/workflow-updater.json",
-      "sha256": "8d53065f65c83ddf958037946ba8425c9b2dd3eec6e1767eb666fe9938105e47"
+      "sha256": "0f116120dc6a2053db0448d38dd6669fd50f64aca01fedbeb73228ffbedfcb3f"
     }
   ]
 }
