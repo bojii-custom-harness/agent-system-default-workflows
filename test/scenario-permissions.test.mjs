@@ -36,6 +36,14 @@ for (const id of ["workflow-generator", "workflow-agent-writer", "workflow-updat
   test(`${id} derives permissions from deliverables and preserves capability ownership`, async () => {
     const workflow = JSON.parse(await readFile(new URL(`../workflows/${id}.json`, import.meta.url), "utf8"));
     for (const node of workflow.nodes.filter((node) => node.type === "resource.agent" && node.data.mode === "managed")) {
+      if (workflow.metadata?.authoringContract === "backend-v3") {
+        assert.match(node.data.content, /Use edit for file creation\/modification and read for verification/);
+        assert.match(node.data.content, /last matching rule wins/);
+        assert.match(node.data.content, /Plugin is an installation\/contribution source, never a permission/);
+        assert.match(node.data.content, /explicit non-empty selected toolNames/);
+        assert.match(node.data.content, /child has its own permissions/);
+        continue;
+      }
       assert.match(node.data.content, /Scenario capability contract/);
       assert.match(node.data.content, /edit on the intended output paths and read for verification/);
       assert.match(node.data.content, /last matching rule wins/);

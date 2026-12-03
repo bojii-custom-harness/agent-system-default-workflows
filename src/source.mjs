@@ -42,6 +42,9 @@ const REVIEWED_WORKFLOW_REVISIONS = {
   }, {
     minimumVersion: "2.0.8",
     canonicalSha256: "2dd6f6cd61f33500a7a85921811633938ca3a70bb2bdc7fb7d5288122bec2337",
+  }, {
+    minimumVersion: "3.0.0",
+    canonicalSha256: "8c77cc053446b63aedae14e724649938f4cc481f66722095e78860241b9a7b7d",
   }],
   "workflow-agent-writer": [
     { minimumVersion: "2.0.1", canonicalSha256: "a25352567805c3bf21a9420bb04b890fd07fc11bb7d4c9b7026e195b4a518988" },
@@ -69,6 +72,7 @@ const REVIEWED_WORKFLOW_REVISIONS = {
     { minimumVersion: "2.0.4", canonicalSha256: "e6089e9d69a43fc78f5f85b89ecf1429b89797580e151f1c1e95b297c32f2e6f" },
     { minimumVersion: "2.0.5", canonicalSha256: "7a942411ebac12edfe64b142d06b7251d565656af98546a757acd9da72992734" },
     { minimumVersion: "2.0.6", canonicalSha256: "c4be31ec81596d9b5874f996a1cefb62ca1f1c42344f404a25d8cf7474a23872" },
+    { minimumVersion: "3.0.0", canonicalSha256: "5bf58564ac87806a64d3c5226dea827743428cc99acea7d8200d47e548519202" },
   ],
 };
 

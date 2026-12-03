@@ -25,42 +25,18 @@ test("reviewed generator revision cannot be relabelled as baseline or changed by
   }
 });
 
-test("released generator inventory ignores negative constraints and diagnostic name fragments", async () => {
+test("rewritten authoring definitions use shared backend tools without legacy stages or embedded validators", async () => {
   const source = await loadSource(ROOT);
-  const workflow = source.workflows.find((entry) => entry.id === "workflow-generator");
-  const node = workflow.nodes.find((entry) => entry.type === "resource.tool" && entry.data.name.startsWith("workflow-resource-inventory-"));
-  const tool = (await import(`data:text/javascript;base64,${Buffer.from(node.data.content).toString("base64")}`)).default;
-  const originalFetch = globalThis.fetch;
-  globalThis.fetch = async () => Response.json({
-    project: "test",
-    resources: {
-      agents: [], mcp: [],
-      tools: ["error_log_recent", "git_log", "git_diff", "read", "edit", "write", "subagent", "browser_preview", "opencode_read_mcp_resource", "browser_click", "browser_files_list"].map((name) => ({ name, scope: "global" })),
-      skills: [{ name: "report", scope: "global" }, { name: "browser", scope: "global" }, { name: "resource-authoring", scope: "global" }],
-    },
-  });
-  try {
-    const result = await tool.execute({
-      project: "test",
-      request: "Only error_log_recent is needed. No browser, files, MCP, skills or delegation are needed. Every managed resource must contain a Resource Artifact.",
-    }, { sessionID: "test-generator" });
-    assert.deepEqual(JSON.parse(result.content).requiredMatches, []);
-    const review = await tool.execute({
-      project: "test",
-      request: "Review the PR diff supplied in the message. Report defects with file and line. Only the fixed error_log_recent diagnostic capability is needed.",
-    }, { sessionID: "review-generator" });
-    assert.deepEqual(JSON.parse(review.content).requiredMatches, []);
-    const html = await tool.execute({
-      project: "test",
-      request: "Create a CMS HTML preview. A PM primary Agent delegates to a UI designer subagent. The designer uses native edit and read scoped to *.html. Every managed resource includes a complete Artifact. Use only necessary inventory resources.",
-    }, { sessionID: "html-generator" });
-    assert.deepEqual(JSON.parse(html.content).requiredMatches, [],
-      "native operations and deliverable words must not fabricate required catalog tools");
-    const explicit = await tool.execute({
-      project: "test", request: "Use the browser_preview tool to inspect the CMS preview.",
-    }, { sessionID: "preview-generator" });
-    assert.ok(JSON.parse(explicit.content).requiredMatches.some((entry) => entry.name === "browser_preview"));
-  } finally {
-    globalThis.fetch = originalFetch;
+  for (const id of ["workflow-generator", "workflow-updater"]) {
+    const workflow = source.workflows.find((entry) => entry.id === id);
+    assert.equal(workflow.metadata.authoringContract, "backend-v3");
+    assert.equal(workflow.nodes.filter((node) => node.type === "resource.agent").length, 1);
+    assert.equal(workflow.edges.some((edge) => edge.kind === "delegation"), false);
+    const tools = workflow.nodes.filter((node) => node.type === "resource.tool");
+    assert.deepEqual(tools.map((node) => node.data.name).sort(), [
+      "error_log_recent", "workflow-authoring-inventory-v3", "workflow-authoring-validate-v3", "workflow-system-context",
+    ]);
+    assert.ok(tools.every((node) => node.data.mode === "reference" && node.data.content === undefined));
+    assert.doesNotMatch(JSON.stringify(workflow), /terminalRecovery|graph-architect|inventory-resolver|artifact-writer|frontmatterNativeV2Rules/);
   }
 });

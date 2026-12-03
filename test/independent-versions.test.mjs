@@ -6,7 +6,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { makeGitFixture, gitOutput } from "./helpers.mjs";
 
-const workflowVersion = "2.1.0";
+const workflowVersion = "3.1.0";
 const skillsVersion = "2.0.1";
 
 function sha256(bytes) {
@@ -93,6 +93,6 @@ test("Workflow 與 System Skills 可獨立版本化、驗證並推送各自的�
   assert.match(invokeCli(fixture.root, ["publish", "system-skills", "2.0.0", "--remote", "origin"], 1), /PUBLISH_VERSION_MISMATCH/);
 
   const tags = gitOutput(fixture.root, ["tag", "--list"]).split(/\r?\n/).filter(Boolean).sort();
-  assert.deepEqual(tags, ["system-skills-2.0.1", "workflow-generator-2.1.0"]);
+  assert.deepEqual(tags, ["system-skills-2.0.1", "workflow-generator-3.1.0"]);
   assert.equal(gitOutput(fixture.root, ["status", "--porcelain=v1"]), "");
 });
