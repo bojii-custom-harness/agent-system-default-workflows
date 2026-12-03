@@ -24,6 +24,28 @@
       ]
     },
     {
+      "kind": "system-skills",
+      "id": "system-skills",
+      "version": "2.0.1",
+      "channel": "stable",
+      "tag": "system-skills-2.0.1",
+      "sourceCommit": "6f0906471623b1cb0c829f88e8c8e83865370c5d",
+      "assets": [
+        {
+          "name": "system-skills-2.0.1.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/system-skills-2.0.1/system-skills-2.0.1.json",
+          "size": 20994,
+          "sha256": "b2eaf8cd873532498a7130485e742b33e1817ca0783b702896e9d19328fea9b1"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/system-skills-2.0.1/release-metadata.json",
+          "size": 563,
+          "sha256": "3e935bfc83e7bc54b503be94dba857001b919a69a0eedb54442028c8a99a4ef7"
+        }
+      ]
+    },
+    {
       "kind": "workflow",
       "id": "workflow-agent-bot-config",
       "version": "1.0.0",
