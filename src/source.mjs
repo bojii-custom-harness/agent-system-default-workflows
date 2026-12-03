@@ -115,6 +115,14 @@ REVIEWED_WORKFLOW_REVISIONS["workflow-updater"].push({
   minimumVersion: "4.0.2",
   canonicalSha256: "8f48ab9690c34d9e00bf39ea66569f6c6855a29b1a64d6d875edbbd2925c36b3",
 });
+REVIEWED_WORKFLOW_REVISIONS["workflow-generator"].push({
+  minimumVersion: "4.0.2",
+  canonicalSha256: "ad8a545e5f5867688148f4021fab807549425c273e1786b29c73b12826ff2a92",
+});
+REVIEWED_WORKFLOW_REVISIONS["workflow-updater"].push({
+  minimumVersion: "4.0.3",
+  canonicalSha256: "1c3748426c920704b941fecfa76402d512a3fae7b8c95fa10e808d8bb0dd06ed",
+});
 
 const REVIEWED_SKILL_REVISIONS = {
   "workflow-assembly": {

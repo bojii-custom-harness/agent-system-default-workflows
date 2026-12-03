@@ -39,10 +39,10 @@
     {
       "id": "workflow-generator",
       "uuid": "00000000-0000-4000-8000-000000000004",
-      "version": "4.0.1",
+      "version": "4.0.2",
       "sourceVersion": "0.0.30",
       "file": "workflows/workflow-generator.json",
-      "sha256": "b216102345437e18c74e6b8f34242c17510730562b40e6e32aa8cf6f2ff2f595"
+      "sha256": "f8060a9b5b576272d995a40115f93ffce167a9cd4f9dcf1dc1e5240d07fea4cd"
     },
     {
       "id": "workflow-node-prompt-writer",
@@ -95,10 +95,10 @@
     {
       "id": "workflow-updater",
       "uuid": "00000000-0000-4000-8000-000000000013",
-      "version": "4.0.2",
+      "version": "4.0.3",
       "sourceVersion": "0.0.13",
       "file": "workflows/workflow-updater.json",
-      "sha256": "79a84038c8578826c3710f4227e8c1e4cfad055ed91c5d210eb3869dda18d8a6"
+      "sha256": "3cb895291b50f2c1baf03395eaa80e7bf2eb2cf472286fdcab3c7ce2d8ac6f30"
     }
   ]
 }

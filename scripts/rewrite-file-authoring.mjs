@@ -69,6 +69,7 @@ tool/provider failure call error_log_recent and report the actual failure.
 `;
 const skillContent = await readFile(new URL("../skills/native-resource-authoring/SKILL.md", import.meta.url), "utf8");
 const updatingInstructions = await readFile(new URL("../skills/native-resource-authoring/updating.md", import.meta.url), "utf8");
+const lifecycleInstructions = await readFile(new URL("../skills/native-resource-authoring/workflow-lifecycle.md", import.meta.url), "utf8");
 const manifestPath = new URL("../workflows/manifest.json", import.meta.url);
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 for (const [id, task] of Object.entries(specifications)) {
@@ -78,7 +79,7 @@ for (const [id, task] of Object.entries(specifications)) {
   const toolNames = ["workflow-system-context", "workflow-authoring-inventory-v3", "error_log_recent", "webfetch", "websearch"];
   const workflow = {
     schemaVersion: "agent-system.workflow.v3", id, uuid: previous.uuid,
-    version: id === "workflow-updater" ? "4.0.2" : "4.0.1", name: previous.name, description: previous.description,
+    version: id === "workflow-updater" ? "4.0.3" : id === "workflow-generator" ? "4.0.2" : "4.0.1", name: previous.name, description: previous.description,
     scope: "global",
     nodes: [
       { id: "command", type: "resource.command", position: { x: 0, y: 0 }, data: {
@@ -91,7 +92,8 @@ for (const [id, task] of Object.entries(specifications)) {
       } },
       { id: "authoring-skill", type: "resource.skill", position: { x: 640, y: 800 }, data: {
         mode: "managed", name: "native-resource-authoring", scope: "global",
-        content: id === "workflow-updater" ? `${skillContent}\n${updatingInstructions}` : skillContent,
+        content: id === "workflow-updater" ? `${skillContent}\n${updatingInstructions}\n${lifecycleInstructions}`
+          : id === "workflow-generator" ? `${skillContent}\n${lifecycleInstructions}` : skillContent,
       } },
       ...toolNames.map((name, index) => ({ id: `tool-${index}`, type: "resource.tool", position: { x: 640, y: index * 160 }, data: { mode: "reference", name, scope: "global" } })),
     ],
