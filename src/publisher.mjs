@@ -1,5 +1,5 @@
 import { GitHubApiError, ContractError } from "./errors.mjs";
-import { CATALOG_SCHEMA, RELEASE_METADATA_ASSET, REPOSITORY, WORKFLOW_IDS } from "./constants.mjs";
+import { CATALOG_SCHEMA, RELEASE_METADATA_ASSET, REPOSITORY, RETIRED_WORKFLOW_IDS, WORKFLOW_IDS } from "./constants.mjs";
 import { compareSemVer, parseReleaseTag } from "./semver.mjs";
 import { catalogBytes, sortCatalogEntries, validateCatalog } from "./validators/catalog.mjs";
 import { catalogEntryFromRelease, releasePresentation, validateReleaseMetadata } from "./release-assets.mjs";
@@ -75,6 +75,7 @@ export async function synchronizeCatalog({ github, branch = "main", releases = [
     for (const release of [...allReleases, ...releases]) {
       const tag = release?.tag_name;
       if (typeof tag !== "string" || (!tag.startsWith("workflow-") && !tag.startsWith("system-skills-"))) continue;
+      if (RETIRED_WORKFLOW_IDS.some((id) => tag.startsWith(`${id}-`))) continue;
       if (!parseReleaseTag(tag, WORKFLOW_IDS)) throw new ContractError("RELEASE_TAG_INVALID", `Managed release tag ${tag} is malformed; catalog update stopped.`);
       const previous = releaseByTag.get(tag);
       if (previous && previous.id !== release.id) throw new ContractError("RELEASE_TAG_DUPLICATE", `Multiple GitHub Releases claim tag ${tag}.`);
@@ -82,6 +83,7 @@ export async function synchronizeCatalog({ github, branch = "main", releases = [
     }
 
     for (const entry of currentCatalog.entries) {
+      if (RETIRED_WORKFLOW_IDS.includes(entry.id)) continue;
       if (releaseByTag.has(entry.tag)) continue;
       const missing = await github.getReleaseByTag(entry.tag);
       if (!missing) throw new ContractError("CATALOG_RELEASE_MISSING", `Existing catalog entry ${entry.tag} has no matching Release; no entry was removed.`);

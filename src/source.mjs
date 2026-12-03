@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { ContractError } from "./errors.mjs";
-import { CONTENT_VERSION, SOURCE_BASELINE_CANONICAL_SHA256, SOURCE_BASELINE_SCHEMA, SOURCE_MANIFEST_SCHEMA, SYSTEM_SKILL_IDS, WORKFLOW_IDS, WORKFLOW_MANIFEST_SCHEMA } from "./constants.mjs";
+import { ACTIVE_WORKFLOW_IDS, CONTENT_VERSION, SOURCE_BASELINE_CANONICAL_SHA256, SOURCE_BASELINE_SCHEMA, SOURCE_MANIFEST_SCHEMA, SYSTEM_SKILL_IDS, WORKFLOW_IDS, WORKFLOW_MANIFEST_SCHEMA } from "./constants.mjs";
 import { compareSemVer, parseSemVer } from "./semver.mjs";
 import { restoreSourceSkillVersion, validateSkillsManifest } from "./validators/system-skills.mjs";
 import { validateWorkflow } from "./validators/workflow.mjs";
@@ -170,14 +170,14 @@ export async function loadSource(rootPath) {
     .filter((entry) => entry.isFile() && entry.name.endsWith(".json") && entry.name !== "manifest.json")
     .map((entry) => entry.name)
     .sort();
-  const expectedFiles = [...WORKFLOW_IDS].map((id) => `${id}.json`).sort();
+  const expectedFiles = [...ACTIVE_WORKFLOW_IDS].map((id) => `${id}.json`).sort();
   if (JSON.stringify(workflowFileNames) !== JSON.stringify(expectedFiles)) {
     throw new ContractError("WORKFLOW_INVENTORY_INVALID", `Source must contain exactly the ${WORKFLOW_IDS.length} approved Workflow JSON files.`);
   }
   const workflowFiles = new Map();
   const workflows = [];
   const uuids = new Set();
-  for (const id of WORKFLOW_IDS) {
+  for (const id of ACTIVE_WORKFLOW_IDS) {
     const { bytes, value } = await jsonFile(join(workflowDirectory, `${id}.json`));
     validateWorkflow(value, id);
     if (!parseSemVer(value.version)) throw new ContractError("WORKFLOW_CONTENT_VERSION_INVALID", `${id} must declare a valid independent SemVer version.`);
@@ -209,9 +209,11 @@ export async function loadSource(rootPath) {
 }
 
 export function validateSourceManifests({ sourceManifest, baseline, workflowManifest, workflows, workflowFiles, skillFiles, skillsManifest }, { historical = false } = {}) {
-  const workflowIds = historical && sourceManifest?.workflowCount === 11
-    ? WORKFLOW_IDS.filter((id) => id !== "workflow-agent-bot-config")
-    : WORKFLOW_IDS;
+  const workflowIds = !historical ? ACTIVE_WORKFLOW_IDS
+    : sourceManifest?.workflowCount === 11
+      ? WORKFLOW_IDS.filter((id) => id !== (workflowManifest?.workflows?.some((item) => item.id === "workflow-agent-bot-config")
+        ? "workflow-node-prompt-writer" : "workflow-agent-bot-config"))
+      : WORKFLOW_IDS;
   if (!isRecord(sourceManifest)) throw new ContractError("SOURCE_MANIFEST_INVALID", "Source manifest must be a JSON object.");
   exactKeys(sourceManifest, ["schemaVersion", "sourceRepository", "sourceCommit", "workflowCount", "systemSkillIds", "workflowGeneratorSourceVersion", "systemSkillsSourceVersion", "contentVersion"], "Source manifest");
   if (sourceManifest.schemaVersion !== SOURCE_MANIFEST_SCHEMA

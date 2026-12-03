@@ -55,8 +55,10 @@ export async function loadSourceAtCommit(repositoryRoot, commit, readGitFile) {
   const workflows = [];
   const workflowFiles = new Map();
   const sourceManifest = JSON.parse((await reader("source.json")).toString("utf8"));
+  const workflowManifest = JSON.parse((await reader("workflows/manifest.json")).toString("utf8"));
   const workflowIds = sourceManifest.workflowCount === 11
-    ? WORKFLOW_IDS.filter((id) => id !== "workflow-agent-bot-config")
+    ? WORKFLOW_IDS.filter((id) => id !== (workflowManifest.workflows.some((item) => item.id === "workflow-agent-bot-config")
+      ? "workflow-node-prompt-writer" : "workflow-agent-bot-config"))
     : WORKFLOW_IDS;
   for (const id of workflowIds) {
     const bytes = await reader(`workflows/${id}.json`);
@@ -68,7 +70,6 @@ export async function loadSourceAtCommit(repositoryRoot, commit, readGitFile) {
   const skillsManifest = JSON.parse(skillsManifestBytes.toString("utf8"));
   const skillFiles = Object.fromEntries(await Promise.all(SYSTEM_SKILL_IDS.map(async (id) => [id, await reader(`system-skills/${id}/SKILL.md`)])));
   const baseline = JSON.parse((await reader("source-baseline.json")).toString("utf8"));
-  const workflowManifest = JSON.parse((await reader("workflows/manifest.json")).toString("utf8"));
   const loaded = { root: repositoryRoot, workflows, workflowFiles, skillsManifest, skillManifestBytes: skillsManifestBytes, skillFiles, sourceManifest, baseline, workflowManifest };
   const { validateSourceManifests } = await import("./source.mjs");
   const { validateWorkflow } = await import("./validators/workflow.mjs");

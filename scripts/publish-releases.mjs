@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GitHubClient } from "../src/github-api.mjs";
 import { ContractError } from "../src/errors.mjs";
-import { REPOSITORY, WORKFLOW_IDS } from "../src/constants.mjs";
+import { REPOSITORY, RETIRED_WORKFLOW_IDS, WORKFLOW_IDS } from "../src/constants.mjs";
 import { assertReleaseTag, parseReleaseTag } from "../src/semver.mjs";
 import { createReleaseArtifacts, loadSourceAtCommit } from "../src/release-assets.mjs";
 import { publishRelease, synchronizeCatalog } from "../src/publisher.mjs";
@@ -17,6 +17,7 @@ export async function publishAllTags({ root = ROOT, repository, token, apiUrl, s
   const tags = git(root, ["tag", "--list"]).split(/\r?\n/).filter(Boolean);
   const managedTags = [];
   for (const tag of tags) {
+    if (RETIRED_WORKFLOW_IDS.some((id) => tag.startsWith(`${id}-`))) continue;
     if (!tag.startsWith("workflow-") && !tag.startsWith("system-skills-")) continue;
     const parsed = parseReleaseTag(tag, WORKFLOW_IDS);
     if (!parsed) throw new ContractError("PUBLISH_TAG_INVALID", `Managed tag ${tag} is invalid; no Release writes were attempted.`);

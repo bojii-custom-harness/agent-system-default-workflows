@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { WORKFLOW_IDS } from "../src/constants.mjs";
+import { ACTIVE_WORKFLOW_IDS as WORKFLOW_IDS } from "../src/constants.mjs";
 
 for (const id of WORKFLOW_IDS) {
   test(`${id} uses native V2 Agent permissions and delegation instructions`, async () => {

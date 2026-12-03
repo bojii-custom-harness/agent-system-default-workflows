@@ -187,6 +187,7 @@ test("公開 bundle asset 是 deterministic JSON，含 manifest 與三個完整�
   assert.equal(metadata.sourceCommit, "7f5c7a56bce02501547e2933bbefd7f4a745f0b9");
   assert.equal(metadata.asset.sha256, artifacts.payload.sha256);
   const currentCatalog = JSON.parse(await readFile(join(ROOT, "catalog.json"), "utf8"));
-  assert.equal(currentCatalog.entries.filter((entry) => entry.version === "2.0.0" && entry.channel === "stable").length, 12);
+  assert.equal(currentCatalog.entries.filter((entry) => entry.version === "2.0.0" && entry.channel === "stable").length, 11);
+  assert.ok(currentCatalog.entries.every((entry) => entry.id !== "workflow-node-prompt-writer"));
   assert.equal(new Set(currentCatalog.entries.map((entry) => entry.tag)).size, currentCatalog.entries.length);
 });

@@ -45,14 +45,6 @@
       "sha256": "f8060a9b5b576272d995a40115f93ffce167a9cd4f9dcf1dc1e5240d07fea4cd"
     },
     {
-      "id": "workflow-node-prompt-writer",
-      "uuid": "00000000-0000-4000-8000-000000000006",
-      "version": "4.0.1",
-      "sourceVersion": "0.0.9",
-      "file": "workflows/workflow-node-prompt-writer.json",
-      "sha256": "8e9fb45063847b632480bfbb26d65347ecd5db16797f56e6dea11707f08dd188"
-    },
-    {
       "id": "workflow-plugin-finder",
       "uuid": "00000000-0000-4000-8000-000000000007",
       "version": "4.0.1",

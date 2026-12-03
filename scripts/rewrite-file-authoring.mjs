@@ -11,7 +11,6 @@ const specifications = {
   "workflow-skill-creator": "Create a complete SKILL.md and any required scripts/references/assets. Use the requested Skill identity and scenario; all attachments belong under .opencode/skills/<name>/.",
   "workflow-skill-finder": "Find remote Skills using the available verified inventory and remote documentation. Return workflow.yaml skills entries containing exact name and source. Reuse actual sources; explain any discovery failure rather than fabricating a Skill. Backend turns each selection into an install-reference node.",
   "workflow-plugin-finder": "Find a published OpenCode V2 Plugin from verified inventory or its official documentation. Return its remote package in opencode.json plugins (package string or package/options). Select Tools, Agents, Skills and MCP servers through workflow.yaml references only when they exist in the verified inventory. Plugin contributions belong to the package and are not locally authored.",
-  "workflow-node-prompt-writer": "Revise the bound resource's native Markdown prompt, preserving its identity and native frontmatter unless the user's request requires a permission change. Return the complete target file, not JSON fields.",
   "workflow-file-preview-editor": "Revise the supplied file according to the request and return its complete native contents in a named file block. Preserve unrelated contents and file format. Backend owns packaging and validation.",
 };
 const contract = `

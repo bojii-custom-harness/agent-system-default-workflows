@@ -76,7 +76,7 @@ test("Workflow 與 System Skills 可獨立版本化、驗證並推送各自的�
   assert.deepEqual(validation, {
     valid: true,
     sourceCommit: "7f5c7a56bce02501547e2933bbefd7f4a745f0b9",
-    workflows: 12,
+    workflows: 11,
     systemSkills: 3,
     systemSkillsVersion: skillsVersion,
   });
