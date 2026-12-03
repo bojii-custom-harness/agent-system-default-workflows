@@ -147,6 +147,10 @@ REVIEWED_WORKFLOW_REVISIONS["workflow-plugin-finder"].push({
   minimumVersion: "4.0.3",
   canonicalSha256: "66fe089d3fb389fff5e3ea084f53ca2a7351aa71d328ebc1a42187d48b944de1",
 });
+REVIEWED_WORKFLOW_REVISIONS["workflow-plugin-finder"].push({
+  minimumVersion: "4.0.4",
+  canonicalSha256: "5333e6f963ab6bee3b0d08dbd5de8bd03d98094254c4321830848951937eb46e",
+});
 
 const REVIEWED_SKILL_REVISIONS = {
   "workflow-assembly": {

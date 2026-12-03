@@ -6,6 +6,10 @@ test("Plugin Finder authorizes actual import and enumerates catalog-backed child
   const workflow = JSON.parse(await readFile(new URL("../workflows/workflow-plugin-finder.json", import.meta.url), "utf8"));
   const agent = workflow.nodes.find((node) => node.type === "resource.agent");
   const skill = workflow.nodes.find((node) => node.type === "resource.skill");
+  assert.equal(skill.data.name, "plugin-install-discovery");
+  assert.ok(agent.data.content.includes("resource: plugin-install-discovery"));
+  assert.ok(agent.data.content.includes("Load the plugin-install-discovery Skill"));
+  assert.ok(!skill.data.content.includes("name: native-resource-authoring"));
   for (const name of ["find-plugin-import-v3", "find-plugin-register", "find-plugin-parameters-v2"]) {
     const tool = workflow.nodes.find((node) => node.type === "resource.tool" && node.data.name === name);
     assert.ok(tool, name);

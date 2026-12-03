@@ -80,6 +80,7 @@ for (const [id, task] of Object.entries(specifications)) {
   const path = new URL(`../workflows/${id}.json`, import.meta.url);
   const previous = JSON.parse(await readFile(path, "utf8"));
   const author = `${id}-files-v1`;
+  const skillName = id === "workflow-plugin-finder" ? "plugin-install-discovery" : "native-resource-authoring";
   const toolNames = ["workflow-system-context", "workflow-authoring-inventory-v3", "error_log_recent", "webfetch", "websearch"];
   if (id === "workflow-plugin-finder") toolNames.push("find-plugin-import-v3", "find-plugin-register", "find-plugin-parameters-v2");
   const authorContract = id === "workflow-plugin-finder"
@@ -87,7 +88,7 @@ for (const [id, task] of Object.entries(specifications)) {
     : contract;
   const workflow = {
     schemaVersion: "agent-system.workflow.v3", id, uuid: previous.uuid,
-    version: ["workflow-updater", "workflow-plugin-finder"].includes(id) ? "4.0.3" : ["workflow-generator", "workflow-agent-writer", "workflow-tool-writer", "workflow-skill-writer", "workflow-skill-finder"].includes(id) ? "4.0.2" : "4.0.1", name: previous.name, description: id === "workflow-agent-writer" ? "依目前 Agent、相連入口與子代理職責及使用者情境更新單一 Agent 原生配置，優先復用既有資源。" : previous.description,
+    version: id === "workflow-plugin-finder" ? "4.0.4" : id === "workflow-updater" ? "4.0.3" : ["workflow-generator", "workflow-agent-writer", "workflow-tool-writer", "workflow-skill-writer", "workflow-skill-finder"].includes(id) ? "4.0.2" : "4.0.1", name: previous.name, description: id === "workflow-agent-writer" ? "依目前 Agent、相連入口與子代理職責及使用者情境更新單一 Agent 原生配置，優先復用既有資源。" : previous.description,
     scope: "global",
     nodes: [
       { id: "command", type: "resource.command", position: { x: 0, y: 0 }, data: {
@@ -117,6 +118,12 @@ for (const [id, task] of Object.entries(specifications)) {
     metadata: { ...previous.metadata, system: true, deletable: false, authoringContract: "native-files-v1" },
     variables: {}, createdAt: previous.createdAt, updatedAt: "2026-12-03T06:00:00.000Z",
   };
+  if (skillName !== "native-resource-authoring") {
+    for (const node of workflow.nodes) {
+      if (node.type === "resource.skill") node.data.name = skillName;
+      if (typeof node.data.content === "string") node.data.content = node.data.content.replaceAll("native-resource-authoring", skillName);
+    }
+  }
   const bytes = JSON.stringify(workflow, null, 2) + "\n";
   await writeFile(path, bytes);
   const entry = manifest.workflows.find((entry) => entry.id === id);
