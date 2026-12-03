@@ -201,6 +201,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-agent-writer",
+      "version": "4.0.0",
+      "channel": "stable",
+      "tag": "workflow-agent-writer-4.0.0",
+      "sourceCommit": "72807cd22673addfb4cec3aafc251599382753be",
+      "assets": [
+        {
+          "name": "workflow-workflow-agent-writer-4.0.0.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-agent-writer-4.0.0/workflow-workflow-agent-writer-4.0.0.json",
+          "size": 6389,
+          "sha256": "8a149ce62d9db4a02e6387d0663ca3990d3dabd302ed537eb765130070205de0"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-agent-writer-4.0.0/release-metadata.json",
+          "size": 615,
+          "sha256": "a952ef91ba6ae8336311139a5d4cddd86061af21d84554889170fb730e9d4c5a"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-command-writer",
       "version": "2.0.0",
       "channel": "stable",
@@ -245,6 +267,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-command-writer",
+      "version": "4.0.0",
+      "channel": "stable",
+      "tag": "workflow-command-writer-4.0.0",
+      "sourceCommit": "72807cd22673addfb4cec3aafc251599382753be",
+      "assets": [
+        {
+          "name": "workflow-workflow-command-writer-4.0.0.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-command-writer-4.0.0/workflow-workflow-command-writer-4.0.0.json",
+          "size": 6326,
+          "sha256": "88d0b0e83222a05757f9caeeb8e36686a34228b28c668ca58c31c1dc7a9b47cd"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-command-writer-4.0.0/release-metadata.json",
+          "size": 625,
+          "sha256": "6fadc5757b892894ea67d1ee4d2c1dd9a430f2bfc59079926412876b782fb5e1"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-file-preview-editor",
       "version": "2.0.0",
       "channel": "stable",
@@ -284,6 +328,28 @@
           "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-file-preview-editor-2.0.1/release-metadata.json",
           "size": 650,
           "sha256": "290ded8a40e5a63baff954446d7c46222453235e7d2e63c96dc5c16492da3451"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
+      "id": "workflow-file-preview-editor",
+      "version": "4.0.0",
+      "channel": "stable",
+      "tag": "workflow-file-preview-editor-4.0.0",
+      "sourceCommit": "72807cd22673addfb4cec3aafc251599382753be",
+      "assets": [
+        {
+          "name": "workflow-workflow-file-preview-editor-4.0.0.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-file-preview-editor-4.0.0/workflow-workflow-file-preview-editor-4.0.0.json",
+          "size": 6419,
+          "sha256": "a11db350d68af105386cca0463d08be5d06f45fc1082445ca9228aefd771b7f3"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-file-preview-editor-4.0.0/release-metadata.json",
+          "size": 650,
+          "sha256": "6f4e085c32b66fee6a301deb877dd91a1057c853132d98a78d0878e1eebe1f97"
         }
       ]
     },
