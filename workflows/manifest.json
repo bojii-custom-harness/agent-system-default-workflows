@@ -95,10 +95,10 @@
     {
       "id": "workflow-updater",
       "uuid": "00000000-0000-4000-8000-000000000013",
-      "version": "4.0.1",
+      "version": "4.0.2",
       "sourceVersion": "0.0.13",
       "file": "workflows/workflow-updater.json",
-      "sha256": "0f116120dc6a2053db0448d38dd6669fd50f64aca01fedbeb73228ffbedfcb3f"
+      "sha256": "79a84038c8578826c3710f4227e8c1e4cfad055ed91c5d210eb3869dda18d8a6"
     }
   ]
 }

@@ -68,6 +68,7 @@ install packages, modify Main config, or publish as part of authoring. On a real
 tool/provider failure call error_log_recent and report the actual failure.
 `;
 const skillContent = await readFile(new URL("../skills/native-resource-authoring/SKILL.md", import.meta.url), "utf8");
+const updatingInstructions = await readFile(new URL("../skills/native-resource-authoring/updating.md", import.meta.url), "utf8");
 const manifestPath = new URL("../workflows/manifest.json", import.meta.url);
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 for (const [id, task] of Object.entries(specifications)) {
@@ -77,7 +78,7 @@ for (const [id, task] of Object.entries(specifications)) {
   const toolNames = ["workflow-system-context", "workflow-authoring-inventory-v3", "error_log_recent", "webfetch", "websearch"];
   const workflow = {
     schemaVersion: "agent-system.workflow.v3", id, uuid: previous.uuid,
-    version: "4.0.1", name: previous.name, description: previous.description,
+    version: id === "workflow-updater" ? "4.0.2" : "4.0.1", name: previous.name, description: previous.description,
     scope: "global",
     nodes: [
       { id: "command", type: "resource.command", position: { x: 0, y: 0 }, data: {
@@ -89,7 +90,8 @@ for (const [id, task] of Object.entries(specifications)) {
         content: `---\ndescription: Native resource file author\nmode: primary\npermissions:\n  - action: "*"\n    resource: "*"\n    effect: deny\n${toolNames.map((name) => `  - action: ${name}\n    resource: "*"\n    effect: allow`).join("\n")}\n  - action: skill\n    resource: native-resource-authoring\n    effect: allow\n---\n${task}\n${contract}`,
       } },
       { id: "authoring-skill", type: "resource.skill", position: { x: 640, y: 800 }, data: {
-        mode: "managed", name: "native-resource-authoring", scope: "global", content: skillContent,
+        mode: "managed", name: "native-resource-authoring", scope: "global",
+        content: id === "workflow-updater" ? `${skillContent}\n${updatingInstructions}` : skillContent,
       } },
       ...toolNames.map((name, index) => ({ id: `tool-${index}`, type: "resource.tool", position: { x: 640, y: index * 160 }, data: { mode: "reference", name, scope: "global" } })),
     ],

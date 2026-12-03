@@ -111,6 +111,10 @@ const NATIVE_SKILL_WORKFLOW_REVISIONS = {
 for (const [id, canonicalSha256] of Object.entries(NATIVE_SKILL_WORKFLOW_REVISIONS)) {
   REVIEWED_WORKFLOW_REVISIONS[id].push({ minimumVersion: "4.0.1", canonicalSha256 });
 }
+REVIEWED_WORKFLOW_REVISIONS["workflow-updater"].push({
+  minimumVersion: "4.0.2",
+  canonicalSha256: "8f48ab9690c34d9e00bf39ea66569f6c6855a29b1a64d6d875edbbd2925c36b3",
+});
 
 const REVIEWED_SKILL_REVISIONS = {
   "workflow-assembly": {
