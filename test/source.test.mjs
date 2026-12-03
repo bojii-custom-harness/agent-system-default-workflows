@@ -10,7 +10,7 @@ import { ROOT } from "./helpers.mjs";
 
 test("來源 inventory、Workflow graph/resource fingerprints 與 Skills baseline 完整吻合", async () => {
   const source = await loadSource(ROOT);
-  assert.equal(source.workflows.length, 12);
+  assert.equal(source.workflows.length, 11);
   assert.deepEqual(source.workflows.map((workflow) => workflow.id).sort(), [...WORKFLOW_IDS].sort());
   assert.equal(source.sourceManifest.sourceCommit, "7f5c7a56bce02501547e2933bbefd7f4a745f0b9");
   assert.equal(source.sourceManifest.workflowGeneratorSourceVersion, "0.0.30");

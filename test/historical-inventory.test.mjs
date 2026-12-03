@@ -5,13 +5,13 @@ import test from "node:test";
 import { loadSourceAtCommit, createReleaseArtifacts } from "../src/release-assets.mjs";
 import { ROOT } from "./helpers.mjs";
 
-test("release inventory loads twelve active workflows without reading retired Prompt Writer files", async () => {
+test("release inventory loads eleven active workflows without reading retired workflow files", async () => {
   const source = await loadSourceAtCommit(ROOT, "fixture", async (_commit, path) => {
     assert.notEqual(path, "workflows/workflow-node-prompt-writer.json");
     const bytes = await readFile(join(ROOT, path));
     return bytes;
   });
-  assert.equal(source.workflows.length, 12);
+  assert.equal(source.workflows.length, 11);
   const artifact = createReleaseArtifacts(source, `system-skills-${source.skillsManifest.version}`, "a".repeat(40));
   assert.equal(artifact.id, "system-skills");
   assert.ok(artifact.payload.bytes.length > 0);

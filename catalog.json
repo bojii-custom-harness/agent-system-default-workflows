@@ -729,28 +729,6 @@
     },
     {
       "kind": "workflow",
-      "id": "workflow-mcp-finder",
-      "version": "1.0.0",
-      "channel": "stable",
-      "tag": "workflow-mcp-finder-1.0.0",
-      "sourceCommit": "f8d41351c9224d2686709a0cec90f8f808134173",
-      "assets": [
-        {
-          "name": "workflow-workflow-mcp-finder-1.0.0.json",
-          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-mcp-finder-1.0.0/workflow-workflow-mcp-finder-1.0.0.json",
-          "size": 13832,
-          "sha256": "c8b49ea6f63914b127d1bc9d69aa2960da8d7ef73abb69a33ecff1623399483d"
-        },
-        {
-          "name": "release-metadata.json",
-          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-mcp-finder-1.0.0/release-metadata.json",
-          "size": 606,
-          "sha256": "cb75029f95f243e561be0079f0877f47e9e82b88450db0500ae2df0a2d9b8f4f"
-        }
-      ]
-    },
-    {
-      "kind": "workflow",
       "id": "workflow-plugin-finder",
       "version": "2.0.0",
       "channel": "stable",

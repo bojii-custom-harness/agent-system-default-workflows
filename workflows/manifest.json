@@ -45,14 +45,6 @@
       "sha256": "f8060a9b5b576272d995a40115f93ffce167a9cd4f9dcf1dc1e5240d07fea4cd"
     },
     {
-    "id": "workflow-mcp-finder",
-      "uuid": "00000000-0000-4000-8000-000000000015",
-      "version": "1.0.0",
-      "sourceVersion": "1.0.0",
-      "file": "workflows/workflow-mcp-finder.json",
-      "sha256": "c8b49ea6f63914b127d1bc9d69aa2960da8d7ef73abb69a33ecff1623399483d"
-    },
-    {
       "id": "workflow-plugin-finder",
       "uuid": "00000000-0000-4000-8000-000000000007",
       "version": "4.0.2",

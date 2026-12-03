@@ -21,7 +21,7 @@ export const SYSTEM_SKILL_IDS = Object.freeze([
   "workflow-assembly",
   "resource-authoring",
 ]);
-export const RETIRED_WORKFLOW_IDS = Object.freeze(["workflow-node-prompt-writer"]);
+export const RETIRED_WORKFLOW_IDS = Object.freeze(["workflow-node-prompt-writer", "workflow-mcp-finder"]);
 export const ACTIVE_WORKFLOW_IDS = Object.freeze(WORKFLOW_IDS.filter((id) => !RETIRED_WORKFLOW_IDS.includes(id)));
 export const WORKFLOW_SCHEMA_VERSION = "agent-system.workflow.v3";
 export const WORKFLOW_MANIFEST_SCHEMA = "agent-system.default-workflows-manifest.v1";
