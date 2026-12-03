@@ -176,7 +176,7 @@ test("公開 bundle asset 是 deterministic JSON，含 manifest 與三個完整�
   assert.deepEqual(repeatedArtifacts.payload.bytes, artifacts.payload.bytes);
   const bundle = JSON.parse(artifacts.payload.bytes.toString("utf8"));
   assert.equal(bundle.schemaVersion, "agent-system.system-skills-bundle.v1");
-  assert.equal(bundle.version, "2.0.0");
+  assert.equal(bundle.version, "2.0.1");
   assert.deepEqual(bundle.skills.map((skill) => skill.id), ["plugin-discovery", "workflow-assembly", "resource-authoring"]);
   for (const skill of bundle.skills) {
     assert.equal(skill.size, Buffer.byteLength(skill.content, "utf8"));

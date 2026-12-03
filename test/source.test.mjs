@@ -15,7 +15,7 @@ test("來源 inventory、Workflow graph/resource fingerprints 與 Skills baselin
   assert.equal(source.sourceManifest.sourceCommit, "7f5c7a56bce02501547e2933bbefd7f4a745f0b9");
   assert.equal(source.sourceManifest.workflowGeneratorSourceVersion, "0.0.30");
   assert.equal(source.sourceManifest.systemSkillsSourceVersion, "1.0.9");
-  assert.equal(source.skillsManifest.version, CONTENT_VERSION);
+  assert.equal(source.skillsManifest.version, "2.0.1");
   assert.equal(source.skillsManifest.sourceVersion, "1.0.9");
   assert.deepEqual(Object.keys(source.skillFiles).sort(), [...SYSTEM_SKILL_IDS].sort());
   assert.equal(source.workflowManifest.workflows.length, WORKFLOW_IDS.length);
@@ -42,7 +42,7 @@ test("來源 inventory、Workflow graph/resource fingerprints 與 Skills baselin
   for (const id of SYSTEM_SKILL_IDS) {
     const text = source.skillFiles[id].toString("utf8");
     assert.ok(text.includes(`name: ${id}`));
-    assert.equal((text.match(/2\.0\.0/g) ?? []).length, 1, `${id} has exactly one approved version marker`);
+    assert.equal(text.split(source.skillsManifest.version).length - 1, 1, `${id} has exactly one approved version marker`);
   }
   assert.deepEqual((await readdir(join(ROOT, "system-skills"))).filter((item) => !item.endsWith(".json")).sort(), [...SYSTEM_SKILL_IDS].sort());
   await assert.rejects(readFile(join(ROOT, "system-skills", "find-skills")), { code: "ENOENT" });

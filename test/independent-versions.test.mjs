@@ -51,6 +51,7 @@ test("Workflow 與 System Skills 可獨立版本化、驗證並推送各自的�
 
       const skillsManifestPath = join(root, "system-skills", "manifest.json");
       const skillsManifest = await readJson(skillsManifestPath);
+      const previousSkillsVersion = skillsManifest.version;
       skillsManifest.version = skillsVersion;
       await writeJson(skillsManifestPath, skillsManifest);
 
@@ -58,8 +59,8 @@ test("Workflow 與 System Skills 可獨立版本化、驗證並推送各自的�
         const skillPath = join(root, "system-skills", id, "SKILL.md");
         let text = await readFile(skillPath, "utf8");
         const oldMarker = id === "plugin-discovery"
-          ? "版本為 2.0.0 的 System Skill"
-          : "is version 2.0.0.";
+          ? `版本為 ${previousSkillsVersion} 的 System Skill`
+          : `is version ${previousSkillsVersion}.`;
         const newMarker = id === "plugin-discovery"
           ? `版本為 ${skillsVersion} 的 System Skill`
           : `is version ${skillsVersion}.`;

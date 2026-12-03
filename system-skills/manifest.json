@@ -1,7 +1,7 @@
 {
   "schemaVersion": "agent-system.system-skills-manifest.v1",
   "product": "Agent System",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "sourceVersion": "1.0.9",
   "sourceCommit": "7f5c7a56bce02501547e2933bbefd7f4a745f0b9",
   "skills": [
@@ -10,6 +10,17 @@
     "resource-authoring"
   ],
   "upgradesFrom": {
+    "2.0.0": {
+      "plugin-discovery": {
+        "SKILL.md": "93cfd6efd12d1bae5fe4c39fa8782c975df602618725ed90143a441fa3698e37"
+      },
+      "workflow-assembly": {
+        "SKILL.md": "342deab2e7399ce9ca0c5812a27aa66ad6a1787f89b2adde58fcfa5d57b46250"
+      },
+      "resource-authoring": {
+        "SKILL.md": "f92df23ea4302f42445d1aafaaec3c78752c7989ba58efee8294b6aa22ddedd9"
+      }
+    },
     "1.0.8": {
       "plugin-discovery": {
         "SKILL.md": "fd56a9c716e3d18ca7702c147068778622d6f7be6afb98548b0d33466726d5ed"

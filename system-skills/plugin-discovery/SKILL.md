@@ -5,7 +5,7 @@ description: 依可觀察證據搜尋、取得授權、匯入並登錄外部 Ope
 
 # Plugin Discovery
 
-這是產品管理、版本為 2.0.0 的 System Skill，只能由 Find Plugin Default Workflow 使用。
+這是產品管理、版本為 2.0.1 的 System Skill，只能由 Find Plugin Default Workflow 使用。
 
 ## Search 與授權
 

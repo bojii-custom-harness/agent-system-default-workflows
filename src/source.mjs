@@ -69,6 +69,17 @@ const REVIEWED_WORKFLOW_REVISIONS = {
   ],
 };
 
+const REVIEWED_SKILL_REVISIONS = {
+  "workflow-assembly": {
+    minimumVersion: "2.0.1",
+    sha256: "e15f4f05aa749720d4edae0e1a0ecb84e39021e37afe8ffb2a41c19cc83b42ce",
+  },
+  "resource-authoring": {
+    minimumVersion: "2.0.1",
+    sha256: "9fda4d8e68ee0063283d0756b4cc6d9202030a2dc4bcece927b7f202be3d6610",
+  },
+};
+
 function sha256(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
@@ -210,7 +221,10 @@ export function validateSourceManifests({ sourceManifest, baseline, workflowMani
     const base = baselineSkills.get(id);
     const bytes = skillFiles[id];
     const restored = Buffer.from(restoreSourceSkillVersion(bytes.toString("utf8"), id, skillsManifest.version, base?.sourceVersion ?? ""), "utf8");
-    if (!base || !HEX_SHA256.test(base.sha256) || sha256(restored) !== base.sha256) {
+    const reviewed = REVIEWED_SKILL_REVISIONS[id];
+    const reviewedContent = reviewed && compareSemVer(skillsManifest.version, reviewed.minimumVersion) >= 0
+      && sha256(restored) === reviewed.sha256;
+    if (!base || !HEX_SHA256.test(base.sha256) || (sha256(restored) !== base.sha256 && !reviewedContent)) {
       throw new ContractError("SYSTEM_SKILL_SOURCE_DRIFT", `${id}/SKILL.md differs from its pinned baseline beyond the approved version marker reset.`);
     }
   }

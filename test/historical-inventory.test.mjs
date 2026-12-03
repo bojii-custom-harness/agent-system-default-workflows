@@ -20,7 +20,7 @@ test("historical release inventories remain readable without newly introduced wo
     return bytes;
   });
   assert.equal(source.workflows.length, 11);
-  const artifact = createReleaseArtifacts(source, "system-skills-2.0.0", "a".repeat(40));
+  const artifact = createReleaseArtifacts(source, `system-skills-${source.skillsManifest.version}`, "a".repeat(40));
   assert.equal(artifact.id, "system-skills");
   assert.ok(artifact.payload.bytes.length > 0);
 });
