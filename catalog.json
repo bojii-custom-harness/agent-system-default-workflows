@@ -861,6 +861,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-plugin-finder",
+      "version": "4.0.4",
+      "channel": "stable",
+      "tag": "workflow-plugin-finder-4.0.4",
+      "sourceCommit": "e67a5509bcc0e815a6659e07d9c9479aab831d98",
+      "assets": [
+        {
+          "name": "workflow-workflow-plugin-finder-4.0.4.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-plugin-finder-4.0.4/workflow-workflow-plugin-finder-4.0.4.json",
+          "size": 17744,
+          "sha256": "08d85fb3e41b93d7139f24d4f62ae746f41952598292609785b970edef3541e6"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-plugin-finder-4.0.4/release-metadata.json",
+          "size": 621,
+          "sha256": "a4756d20fce00c7ec798bbf6958e7f2cef7893413fbd1fca867d2b5ea32bd74a"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-skill-creator",
       "version": "2.0.0",
       "channel": "stable",
