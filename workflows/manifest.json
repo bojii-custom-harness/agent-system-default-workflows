@@ -15,10 +15,10 @@
     {
       "id": "workflow-agent-writer",
       "uuid": "00000000-0000-4000-8000-000000000001",
-      "version": "4.0.1",
+      "version": "4.0.2",
       "sourceVersion": "0.0.9",
       "file": "workflows/workflow-agent-writer.json",
-      "sha256": "c727162a30208548db9e2712caaae9f80755378e3f38ec460da315bb622fca89"
+      "sha256": "3fbc0180a74ab7a285869de904125cf036798edb7ef2dc6e2113cf7d43a7766b"
     },
     {
       "id": "workflow-command-writer",

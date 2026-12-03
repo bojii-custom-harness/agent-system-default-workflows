@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 const specifications = {
   "workflow-generator": "Generate all native resource files needed for the requested custom Workflow. Include workflow.yaml with id/name/entry, an entry Command, and its primary Agent. The command frontmatter selects the Agent and its body passes $ARGUMENTS.",
   "workflow-updater": "Read the current resourceFiles from context. Return only changed or added native files. Preserve unrelated file bytes and ordered rules. Explicit removals go in workflow.yaml remove as managed resource paths. Backend owns revision checks and builds the update patch.",
-  "workflow-agent-writer": "Write the bound Agent's complete native Markdown file. Include additional native Agent or Skill files only when the requested behavior needs them. Author exact subagent/skill grants and scenario-specific tool permissions.",
+  "workflow-agent-writer": "Read agentContext and the connected native resource files before editing the bound Agent. Follow the Skill's Single-Agent configuration editing procedure. Update only the target and its capabilities; prefer existing resources, or create separately named Agent/Tool/Skill copies. Every resulting direct Subagent must be described in the target prompt and authorized. Return complete native Markdown.",
   "workflow-command-writer": "Write the bound Command's complete native Markdown file. Select its existing Agent in frontmatter; put the executable prompt in the Markdown body and pass $ARGUMENTS as needed.",
   "workflow-tool-writer": "Write the bound custom Tool's complete TypeScript or JavaScript source file. Export a V2 tool definition with description, JSON Schema input, and execute(input, context) returning content. Pass context.signal to cancellable I/O. Backend packages the source as a Tool node.",
   "workflow-skill-writer": "Write the bound Skill's complete SKILL.md with name/description frontmatter and instructions. Put required scripts/references/assets in additional files under that Skill's directory.",
@@ -70,6 +70,7 @@ tool/provider failure call error_log_recent and report the actual failure.
 const skillContent = await readFile(new URL("../skills/native-resource-authoring/SKILL.md", import.meta.url), "utf8");
 const updatingInstructions = await readFile(new URL("../skills/native-resource-authoring/updating.md", import.meta.url), "utf8");
 const lifecycleInstructions = await readFile(new URL("../skills/native-resource-authoring/workflow-lifecycle.md", import.meta.url), "utf8");
+const agentWriterInstructions = await readFile(new URL("../skills/native-resource-authoring/agent-writer.md", import.meta.url), "utf8");
 const manifestPath = new URL("../workflows/manifest.json", import.meta.url);
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 for (const [id, task] of Object.entries(specifications)) {
@@ -79,7 +80,7 @@ for (const [id, task] of Object.entries(specifications)) {
   const toolNames = ["workflow-system-context", "workflow-authoring-inventory-v3", "error_log_recent", "webfetch", "websearch"];
   const workflow = {
     schemaVersion: "agent-system.workflow.v3", id, uuid: previous.uuid,
-    version: id === "workflow-updater" ? "4.0.3" : id === "workflow-generator" ? "4.0.2" : "4.0.1", name: previous.name, description: previous.description,
+    version: id === "workflow-updater" ? "4.0.3" : ["workflow-generator", "workflow-agent-writer"].includes(id) ? "4.0.2" : "4.0.1", name: previous.name, description: id === "workflow-agent-writer" ? "依目前 Agent、相連入口與子代理職責及使用者情境更新單一 Agent 原生配置，優先復用既有資源。" : previous.description,
     scope: "global",
     nodes: [
       { id: "command", type: "resource.command", position: { x: 0, y: 0 }, data: {
@@ -93,7 +94,8 @@ for (const [id, task] of Object.entries(specifications)) {
       { id: "authoring-skill", type: "resource.skill", position: { x: 640, y: 800 }, data: {
         mode: "managed", name: "native-resource-authoring", scope: "global",
         content: id === "workflow-updater" ? `${skillContent}\n${updatingInstructions}\n${lifecycleInstructions}`
-          : id === "workflow-generator" ? `${skillContent}\n${lifecycleInstructions}` : skillContent,
+          : id === "workflow-generator" ? `${skillContent}\n${lifecycleInstructions}`
+            : id === "workflow-agent-writer" ? `${skillContent}\n${agentWriterInstructions}` : skillContent,
       } },
       ...toolNames.map((name, index) => ({ id: `tool-${index}`, type: "resource.tool", position: { x: 640, y: index * 160 }, data: { mode: "reference", name, scope: "global" } })),
     ],

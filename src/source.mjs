@@ -124,6 +124,11 @@ REVIEWED_WORKFLOW_REVISIONS["workflow-updater"].push({
   canonicalSha256: "1c3748426c920704b941fecfa76402d512a3fae7b8c95fa10e808d8bb0dd06ed",
 });
 
+REVIEWED_WORKFLOW_REVISIONS["workflow-agent-writer"].push({
+  minimumVersion: "4.0.2",
+  canonicalSha256: "40a8c98bff713d7cbf7cea9c459fdb6ca754d93ac00c57b16bce7478ffbeafd3",
+});
+
 const REVIEWED_SKILL_REVISIONS = {
   "workflow-assembly": {
     minimumVersion: "2.0.1",
