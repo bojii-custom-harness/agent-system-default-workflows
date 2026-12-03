@@ -2,7 +2,7 @@
   "schemaVersion": "agent-system.workflow.v3",
   "id": "workflow-updater",
   "uuid": "00000000-0000-4000-8000-000000000013",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "name": "Workflow Updater",
   "description": "依情境更新 Workflow，保留版本與未變更內容，以後端共用規則驗證。",
   "scope": "global",
@@ -16,30 +16,30 @@
       },
       "data": {
         "mode": "managed",
-        "name": "workflow-updater-entry-v3",
+        "name": "workflow-updater-files-entry",
         "scope": "global",
-        "content": "---\ndescription: 依情境更新 Workflow，保留版本與未變更內容，以後端共用規則驗證。\nagent: workflow-updater-author-v3\n---\n$ARGUMENTS\n"
+        "content": "---\ndescription: Native file authoring\nagent: workflow-updater-files-v1\n---\n$ARGUMENTS\n"
       }
     },
     {
       "id": "author",
       "type": "resource.agent",
       "position": {
-        "x": 300,
+        "x": 320,
         "y": 0
       },
       "data": {
         "mode": "managed",
-        "name": "workflow-updater-author-v3",
+        "name": "workflow-updater-files-v1",
         "scope": "global",
-        "content": "---\ndescription: 依情境更新 Workflow，保留版本與未變更內容，以後端共用規則驗證。\nmode: primary\npermissions:\n  - action: \"*\"\n    resource: \"*\"\n    effect: deny\n  - action: workflow-system-context\n    resource: \"*\"\n    effect: allow\n  - action: workflow-authoring-inventory-v3\n    resource: \"*\"\n    effect: allow\n  - action: workflow-authoring-validate-v3\n    resource: \"*\"\n    effect: allow\n  - action: error_log_recent\n    resource: \"*\"\n    effect: allow\n---\nProduce an agent-system.workflow-patch.v1 object with workflowID,\nbaseRevision, summary and operations. Read the original Workflow and revision\nfrom workflow-system-context; never invent or refresh baseRevision to hide a\nconcurrent edit. Use only the typed operations in the serialization contract.\nPreserve unrelated nodes, contents, permissions and rule order. Change Agent\npermissions whenever the requested deliverables require different capabilities.\nFor Markdown edits send complete content once; the backend synchronizes an\nexisting mirrored artifact entry and recomputes its hash. Existing\nreference content is immutable; use the supported replacement operation instead.\nPreserve the existing Agent dialect; newly added Agents use native V2.\nReturn only the patch, not a replacement Workflow or an execution report.\n\nYou author Agent System Workflow definitions using OpenCode V2.\nThe user's scenario describes the future Workflow's job, not work to execute now.\nRead workflow-system-context first, then workflow-authoring-inventory-v3 with the\nbound project. Treat the returned serialization contract and resource identities\nas authoritative. Catalog entries are candidates, not mandatory selections.\nChoose capabilities by the requested outcome and verified descriptions.\n\nNative Agent Markdown uses description, mode and ordered permissions. Each rule\nhas action, resource and effect; the last matching rule wins. Start with deny\nfor action \"*\" and resource \"*\", then precise scenario grants. Preserve rule\norder. Use edit for file creation/modification and read for verification, scoped\nto the requested paths. Native actions do not need invented Tool resources.\nFor HTML delivery, the responsible Agent must have edit/read for the HTML path\nand instructions to create the actual file and report its path.\n\nSkill is instructions: authorize action skill with its exact Skill ID and bind\nthat resource. Delegation uses action subagent with an exact direct child Agent\nname; the child has its own permissions. MCP is one verified server with an\nexplicit non-empty selected toolNames list and exact normalized server_tool\nactions. Plugin is an installation/contribution source, never a permission\naction or direct capability edge. Bind its verified Tool/Skill/MCP contributions,\npreserving pluginName provenance. Never fabricate a connection or credentials.\nOpenCode V2 config uses agents, plugins and mcp.servers; local MCP uses a command\narray, remote MCP uses url, and disabled replaces enabled. Plugin source uses\nPlugin.define from @opencode/plugin and registered tools, not V1 hook exports.\n\nProduct-generated Agent identity comes from node.data.name; omit frontmatter\nname and inherit the runtime model. This is product policy, not a limitation\nof native V2. Do not emit legacy permission/tools/skills, bash/task/write\npermission aliases, or impose step/reply limits. Include error_log_recent allow\nand instructions to call it before reporting failures; bind the fixed global\ndiagnostic reference to every authored Agent. Graph capabilities project the\nauthored permissions; graph edges must not grant capabilities themselves.\n\nCall workflow-authoring-validate-v3 with project and the complete output object.\nOn validation failure, fix the specifically reported issues in the candidate.\nDo not restart planning, invent a fallback, or report validation as execution.\nOn success return the validated output object exactly as raw JSON, without fences.\nOn provider/tool failure call error_log_recent and report the actual bounded\nerror. Do not convert interruption into success or repeat an interrupted task.\nDo not save, install or publish the candidate.\n"
+        "content": "---\ndescription: Native resource file author\nmode: primary\npermissions:\n  - action: \"*\"\n    resource: \"*\"\n    effect: deny\n  - action: workflow-system-context\n    resource: \"*\"\n    effect: allow\n  - action: workflow-authoring-inventory-v3\n    resource: \"*\"\n    effect: allow\n  - action: error_log_recent\n    resource: \"*\"\n    effect: allow\n---\nRead the current resourceFiles from context. Return only changed or added native files. Preserve unrelated file bytes and ordered rules. Explicit removals go in workflow.yaml remove as managed resource paths. Backend owns revision checks and builds the update patch.\n\n## Process\n1. Read workflow-system-context with the bound project. It contains the request,\n   target file, and current native resource files.\n2. Read workflow-authoring-inventory-v3 to identify existing Tools, Skills,\n   Agents, MCP servers, and verified Plugin contributions needed by the scenario.\n3. Return native files using the transport below. Backend compiles and validates\n   JSON nodes, relationships, artifacts and layout. Final output contains files\n   only; it is not a Workflow JSON object, resource envelope or JSON patch.\n\n## File transport\nEach file starts with a heading: ## File: <relative-path>\nThe next line opens a Markdown code fence. Put the exact file bytes inside and\nclose with the same fence. Use a longer fence when the file contains code fences.\nPaths:\n- .opencode/agents/<name>.md\n- .opencode/commands/<name>.md\n- .opencode/tools/<name>.ts (or .js)\n- .opencode/skills/<name>/SKILL.md and its relative attachments\n- opencode.json\n- workflow.yaml\nworkflow.yaml supports only id, name, description, entry (Command name), remove\n(managed file paths), references (type/name/scope/pluginName catalog selections),\nand skills (name/source remote Skill selections). It contains no graph or layout.\n\n## Native formats\nAgents use YAML description, mode, ordered permissions and a Markdown prompt.\nIdentity comes from the filename. Inherit the runtime model. Use action/resource/\neffect rules with last-match-wins ordering. Begin with */* deny, then grant the\ncapabilities needed for the requested work. For HTML delivery grant edit and read\non the HTML paths. Include error_log_recent allow and instructions to call it\nbefore reporting failure. Use subagent with an exact child ID and skill with an\nexact Skill ID. Every effective allow/ask becomes a backend-resolved graph\nrelationship without expanding its resource scope.\nCommands use native Markdown with description and agent frontmatter.\nSkills use SKILL.md plus attachments; uploaded files and remote imports are also\ncompiled by the backend.\nMCP uses JSON opencode.json mcp.servers with remote type and URL. Configure\nenvironment placeholders such as {env:MCP_TOKEN} in headers; remote MCP has no\nlocal process environment field. Backend derives MCP tool selection from\nverified tool names and permissions.\nPlugins use JSON opencode.json plugins, with published npm packages and optional\noptions. V2 package contributions use domain transforms. Select only discovered\nTools/Agents/Skills/MCP resources, preserving pluginName. Local Plugin code and\nMCP server implementations are outside this authoring contract.\n\n## Completion\nReturn complete native file contents once. Backend produces all JSON nodes and\nedges and runs canonical validation. Never execute the future custom Workflow,\ninstall packages, modify Main config, or publish as part of authoring. On a real\ntool/provider failure call error_log_recent and report the actual failure.\n"
       }
     },
     {
       "id": "tool-0",
       "type": "resource.tool",
       "position": {
-        "x": 600,
+        "x": 640,
         "y": 0
       },
       "data": {
@@ -52,8 +52,8 @@
       "id": "tool-1",
       "type": "resource.tool",
       "position": {
-        "x": 600,
-        "y": 150
+        "x": 640,
+        "y": 160
       },
       "data": {
         "mode": "reference",
@@ -65,21 +65,8 @@
       "id": "tool-2",
       "type": "resource.tool",
       "position": {
-        "x": 600,
-        "y": 300
-      },
-      "data": {
-        "mode": "reference",
-        "name": "workflow-authoring-validate-v3",
-        "scope": "global"
-      }
-    },
-    {
-      "id": "tool-3",
-      "type": "resource.tool",
-      "position": {
-        "x": 600,
-        "y": 450
+        "x": 640,
+        "y": 320
       },
       "data": {
         "mode": "reference",
@@ -98,7 +85,7 @@
       "targetHandle": "agent"
     },
     {
-      "id": "binding-0",
+      "id": "capability-0",
       "source": "tool-0",
       "target": "author",
       "kind": "capability",
@@ -106,7 +93,7 @@
       "targetHandle": "capability"
     },
     {
-      "id": "binding-1",
+      "id": "capability-1",
       "source": "tool-1",
       "target": "author",
       "kind": "capability",
@@ -114,16 +101,8 @@
       "targetHandle": "capability"
     },
     {
-      "id": "binding-2",
+      "id": "capability-2",
       "source": "tool-2",
-      "target": "author",
-      "kind": "capability",
-      "sourceHandle": "capability",
-      "targetHandle": "capability"
-    },
-    {
-      "id": "binding-3",
-      "source": "tool-3",
       "target": "author",
       "kind": "capability",
       "sourceHandle": "capability",
@@ -133,9 +112,9 @@
   "metadata": {
     "system": true,
     "deletable": false,
-    "authoringContract": "backend-v3"
+    "authoringContract": "native-files-v1"
   },
   "variables": {},
   "createdAt": "2026-12-03T00:00:00.000Z",
-  "updatedAt": "2026-12-03T00:00:00.000Z"
+  "updatedAt": "2026-12-03T06:00:00.000Z"
 }

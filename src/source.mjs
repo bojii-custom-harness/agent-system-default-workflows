@@ -76,6 +76,25 @@ const REVIEWED_WORKFLOW_REVISIONS = {
   ],
 };
 
+const NATIVE_FILE_WORKFLOW_REVISIONS = {
+  "workflow-agent-writer": "65d165abea414e4cda03386f0d622ffe033549e211a9a81a257a1a84c0649dd4",
+  "workflow-command-writer": "aa624fefe9cef8f9a7a62bff3dd25535aba7f206e929ed4e8725cab2a7e06c58",
+  "workflow-file-preview-editor": "8fb673f1b24edf91a00f7df9acf01966db91ed35be2a825419346e9258dc4e61",
+  "workflow-generator": "1d0560d0688a136685f687f79ea02ec6cce6db5b5960a97cbe0abbf99fed3856",
+  "workflow-node-prompt-writer": "44874f4c3b76b6083d3b5b8211ad8147a1206ebf4e2c2874200f7750b77753fa",
+  "workflow-plugin-finder": "3563c0fcca07137e5adf9b735de9ad9b39662baf7b7b21d1e127318fc9a7110c",
+  "workflow-skill-creator": "ad5038a295428775c83f609e63fd8ed6ec69bd3c5d9fa75ae917dd1fc1dbf283",
+  "workflow-skill-finder": "5fce7554cf6561180b99d3a102808181ede17155fcec90573ed19154d2e26d77",
+  "workflow-skill-writer": "2b28c71923205b0e6ef3503a13fd3d41628f3d56bed72de1f0ae064e379e73ec",
+  "workflow-tool-writer": "3880e612781876d01b80c7b6abaab4bb87f641dabd4149372f7a02d84e9cde74",
+  "workflow-updater": "5fcfbcb4de6c9f614237710e97eafdb5cdd7108167a39e75a18271a2f3f6c8fb",
+};
+for (const [id, canonicalSha256] of Object.entries(NATIVE_FILE_WORKFLOW_REVISIONS)) {
+  const previous = REVIEWED_WORKFLOW_REVISIONS[id];
+  REVIEWED_WORKFLOW_REVISIONS[id] = [...(Array.isArray(previous) ? previous : [previous]),
+    { minimumVersion: "4.0.0", canonicalSha256 }];
+}
+
 const REVIEWED_SKILL_REVISIONS = {
   "workflow-assembly": {
     minimumVersion: "2.0.1",

@@ -27,15 +27,16 @@ test("reviewed generator revision cannot be relabelled as baseline or changed by
 
 test("rewritten authoring definitions use shared backend tools without legacy stages or embedded validators", async () => {
   const source = await loadSource(ROOT);
-  for (const id of ["workflow-generator", "workflow-updater"]) {
+  for (const id of source.workflows.map((workflow) => workflow.id).filter((id) => id !== "workflow-agent-bot-config")) {
     const workflow = source.workflows.find((entry) => entry.id === id);
-    assert.equal(workflow.metadata.authoringContract, "backend-v3");
+    assert.equal(workflow.metadata.authoringContract, "native-files-v1");
     assert.equal(workflow.nodes.filter((node) => node.type === "resource.agent").length, 1);
     assert.equal(workflow.edges.some((edge) => edge.kind === "delegation"), false);
     const tools = workflow.nodes.filter((node) => node.type === "resource.tool");
     assert.deepEqual(tools.map((node) => node.data.name).sort(), [
-      "error_log_recent", "workflow-authoring-inventory-v3", "workflow-authoring-validate-v3", "workflow-system-context",
-    ]);
+      "error_log_recent", "workflow-authoring-inventory-v3", "workflow-system-context",
+      ...(["workflow-plugin-finder", "workflow-skill-finder"].includes(id) ? ["webfetch", "websearch"] : []),
+    ].sort());
     assert.ok(tools.every((node) => node.data.mode === "reference" && node.data.content === undefined));
     assert.doesNotMatch(JSON.stringify(workflow), /terminalRecovery|graph-architect|inventory-resolver|artifact-writer|frontmatterNativeV2Rules/);
   }
