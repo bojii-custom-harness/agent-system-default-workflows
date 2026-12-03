@@ -245,6 +245,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-agent-writer",
+      "version": "4.0.2",
+      "channel": "stable",
+      "tag": "workflow-agent-writer-4.0.2",
+      "sourceCommit": "42b01af8c64a8c6997f218eebb5fadd0a360a6bc",
+      "assets": [
+        {
+          "name": "workflow-workflow-agent-writer-4.0.2.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-agent-writer-4.0.2/workflow-workflow-agent-writer-4.0.2.json",
+          "size": 13730,
+          "sha256": "3fbc0180a74ab7a285869de904125cf036798edb7ef2dc6e2113cf7d43a7766b"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-agent-writer-4.0.2/release-metadata.json",
+          "size": 616,
+          "sha256": "a56158b73fc34b3ebca173b6aca15d2f34802a5aa105bf53537a0c241a8f6d72"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-command-writer",
       "version": "2.0.0",
       "channel": "stable",
