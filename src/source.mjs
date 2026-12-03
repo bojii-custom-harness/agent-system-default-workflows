@@ -39,6 +39,9 @@ const REVIEWED_WORKFLOW_REVISIONS = {
   }, {
     minimumVersion: "2.0.7",
     canonicalSha256: "93b162ae403fa0518677b52ead183756e14143213648c4a203fa1da3b7f68438",
+  }, {
+    minimumVersion: "2.0.8",
+    canonicalSha256: "2dd6f6cd61f33500a7a85921811633938ca3a70bb2bdc7fb7d5288122bec2337",
   }],
   "workflow-agent-writer": [
     { minimumVersion: "2.0.1", canonicalSha256: "a25352567805c3bf21a9420bb04b890fd07fc11bb7d4c9b7026e195b4a518988" },

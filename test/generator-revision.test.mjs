@@ -35,7 +35,7 @@ test("released generator inventory ignores negative constraints and diagnostic n
     project: "test",
     resources: {
       agents: [], mcp: [],
-      tools: ["error_log_recent", "git_log", "git_diff", "read", "browser_click", "browser_files_list"].map((name) => ({ name, scope: "global" })),
+      tools: ["error_log_recent", "git_log", "git_diff", "read", "edit", "write", "subagent", "browser_preview", "opencode_read_mcp_resource", "browser_click", "browser_files_list"].map((name) => ({ name, scope: "global" })),
       skills: [{ name: "report", scope: "global" }, { name: "browser", scope: "global" }, { name: "resource-authoring", scope: "global" }],
     },
   });
@@ -50,6 +50,16 @@ test("released generator inventory ignores negative constraints and diagnostic n
       request: "Review the PR diff supplied in the message. Report defects with file and line. Only the fixed error_log_recent diagnostic capability is needed.",
     }, { sessionID: "review-generator" });
     assert.deepEqual(JSON.parse(review.content).requiredMatches, []);
+    const html = await tool.execute({
+      project: "test",
+      request: "Create a CMS HTML preview. A PM primary Agent delegates to a UI designer subagent. The designer uses native edit and read scoped to *.html. Every managed resource includes a complete Artifact. Use only necessary inventory resources.",
+    }, { sessionID: "html-generator" });
+    assert.deepEqual(JSON.parse(html.content).requiredMatches, [],
+      "native operations and deliverable words must not fabricate required catalog tools");
+    const explicit = await tool.execute({
+      project: "test", request: "Use the browser_preview tool to inspect the CMS preview.",
+    }, { sessionID: "preview-generator" });
+    assert.ok(JSON.parse(explicit.content).requiredMatches.some((entry) => entry.name === "browser_preview"));
   } finally {
     globalThis.fetch = originalFetch;
   }
