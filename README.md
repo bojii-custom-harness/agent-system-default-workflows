@@ -1,6 +1,6 @@
 # Agent System Default Workflows
 
-此公開來源 repo 維護 Agent System 核准的 12 個 Default Workflow、三個產品自管 System Skills、不可變版本 tags、Release assets 與累加式 catalog。Workflow 與 bundle 以精確 SemVer 發布；本 repo 不負責 Agent System runtime Plugin／guard，也不在 runtime 解析 latest。
+此公開來源 repo 維護 Agent System 核准的 11 個 Default Workflow、三個產品自管 System Skills、不可變版本 tags、Release assets 與累加式 catalog，以及預先封裝的第三方 Runtime Skills。Workflow 與產品 bundle 以精確 SemVer 發布；本 repo 不負責 Agent System runtime Plugin／guard，也不在 runtime 解析 latest。
 
 ## 來源與範圍
 
@@ -9,7 +9,7 @@
 - 三個產品 System Skills 為 `plugin-discovery`、`workflow-assembly`、`resource-authoring`；Skill 內容版本與 bundle 版本均為 `2.0.0`。
 - 初版所有產品從 `2.0.0` 起始；後續各 Workflow 與 System Skills bundle 依自身 SemVer 獨立演進，不要求彼此版本相同。
 - `system-skills/manifest.json` 保留已支援的舊版安裝內容 hash，並精確新增 `1.0.8`／`1.0.9` upgrade mappings。
-- 不包含 `find-skills`、`skill-creator` 的 runtime Skill 原始檔，也不包含 Agent System runtime Plugin／guard 程式碼。Workflow JSON 內既有的 Resource references 仍依 baseline 保留。
+- `runtime-skills.json` 封裝 `find-skills`、`skill-creator` 的完整原始檔、輔助檔案與授權，記錄 upstream repository／commit 及每個檔案的 SHA-256。Agent System 建置直接下載 JSON 並離線展開，不再執行 `npx skills add`。執行 `node scripts/sync-runtime-skills.mjs` 明確更新封裝，再以 `node --test test/runtime-skills.test.mjs` 驗證。此資產與三個產品 System Skills bundle 分開，不改變其權限契約。
 
 ## 需求
 
