@@ -35,8 +35,9 @@ test("rewritten authoring definitions use shared backend tools without legacy st
     const tools = workflow.nodes.filter((node) => node.type === "resource.tool");
     assert.deepEqual(tools.map((node) => node.data.name).sort(), [
       "error_log_recent", "workflow-authoring-inventory-v3", "workflow-system-context",
-      "webfetch", "websearch",
-      ...(id === "workflow-plugin-finder" ? ["find-plugin-import-v3", "find-plugin-register", "find-plugin-parameters-v2"] : []),
+       "webfetch", "websearch",
+       ...(id === "workflow-plugin-finder" ? ["find-plugin-import-v3", "find-plugin-register", "find-plugin-parameters-v2"] : []),
+       ...(id === "workflow-skill-finder" ? ["find-skill-install", "find-skill-register-node"] : []),
     ].sort());
     assert.ok(tools.every((node) => node.data.mode === "reference" && node.data.content === undefined));
     assert.doesNotMatch(JSON.stringify(workflow), /terminalRecovery|graph-architect|inventory-resolver|artifact-writer|frontmatterNativeV2Rules/);

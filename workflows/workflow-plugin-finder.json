@@ -2,7 +2,7 @@
   "schemaVersion": "agent-system.workflow.v3",
   "id": "workflow-plugin-finder",
   "uuid": "00000000-0000-4000-8000-000000000007",
-  "version": "4.0.4",
+  "version": "4.0.5",
   "name": "Workflow Find Plugin",
   "description": "依需求搜尋或接受指定來源，經使用者同意後匯入 Plugin、辨識能力並登錄 project Catalog。",
   "scope": "global",
@@ -244,5 +244,5 @@
   },
   "variables": {},
   "createdAt": "2026-08-03T06:00:00.000Z",
-  "updatedAt": "2026-12-03T06:00:00.000Z"
+  "updatedAt": "2026-12-08T00:00:00.000Z"
 }

@@ -47,10 +47,10 @@
     {
       "id": "workflow-plugin-finder",
       "uuid": "00000000-0000-4000-8000-000000000007",
-      "version": "4.0.4",
+      "version": "4.0.5",
       "sourceVersion": "0.1.9",
       "file": "workflows/workflow-plugin-finder.json",
-      "sha256": "08d85fb3e41b93d7139f24d4f62ae746f41952598292609785b970edef3541e6"
+      "sha256": "6048988bf5322d79879f1afa18c94d9d911cf7d4a6bf3e575ba4340139f4dba9"
     },
     {
       "id": "workflow-skill-creator",
@@ -63,10 +63,10 @@
     {
       "id": "workflow-skill-finder",
       "uuid": "00000000-0000-4000-8000-000000000010",
-      "version": "4.0.2",
+      "version": "4.0.3",
       "sourceVersion": "0.1.3",
       "file": "workflows/workflow-skill-finder.json",
-      "sha256": "4dd818be06c5c890cae7cc3fc3447ea5208c9c22abce679c7e589beb09089495"
+      "sha256": "94374c3ccd512461ad219030258a26c851ce7399566011cb05aee771e4b46cdf"
     },
     {
       "id": "workflow-skill-writer",
