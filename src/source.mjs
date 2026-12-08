@@ -128,6 +128,14 @@ REVIEWED_WORKFLOW_REVISIONS["workflow-updater"].push({
   minimumVersion: "4.0.3",
   canonicalSha256: "1c3748426c920704b941fecfa76402d512a3fae7b8c95fa10e808d8bb0dd06ed",
 });
+REVIEWED_WORKFLOW_REVISIONS["workflow-generator"].push({
+  minimumVersion: "4.0.3",
+  canonicalSha256: "21ee4d46f6f8702e8baea3bef1880414ee2b6869a285cfb8293d129140a4c8d0",
+});
+REVIEWED_WORKFLOW_REVISIONS["workflow-updater"].push({
+  minimumVersion: "4.0.4",
+  canonicalSha256: "48ee5e4c0c543bb55a5f9adbc1f609b7d8332716dfe11e79eb604f19a8ad83a2",
+});
 
 REVIEWED_WORKFLOW_REVISIONS["workflow-agent-writer"].push({
   minimumVersion: "4.0.2",
