@@ -1103,6 +1103,28 @@
     },
     {
       "kind": "workflow",
+      "id": "workflow-skill-finder",
+      "version": "4.0.3",
+      "channel": "stable",
+      "tag": "workflow-skill-finder-4.0.3",
+      "sourceCommit": "5c3d96372c2e1ce557eb75d9f3e5168de6bf3c9c",
+      "assets": [
+        {
+          "name": "workflow-workflow-skill-finder-4.0.3.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-skill-finder-4.0.3/workflow-workflow-skill-finder-4.0.3.json",
+          "size": 13828,
+          "sha256": "94374c3ccd512461ad219030258a26c851ce7399566011cb05aee771e4b46cdf"
+        },
+        {
+          "name": "release-metadata.json",
+          "url": "https://github.com/bojii-custom-harness/agent-system-default-workflows/releases/download/workflow-skill-finder-4.0.3/release-metadata.json",
+          "size": 616,
+          "sha256": "ae8aa57923bd9547f1d5fefe4989c9839c0000dae478ba04a5cc388a444a1ce0"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
       "id": "workflow-skill-writer",
       "version": "2.0.0",
       "channel": "stable",
